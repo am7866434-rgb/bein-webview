@@ -14,6 +14,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+      - name: Signing key
+        run: |
+          if [ ! -f keystore.b64 ]; then
+            keytool -genkeypair -keystore release.jks -alias app -keyalg RSA -keysize 2048 -validity 10000 -storepass beinsports -keypass beinsports -dname "CN=BeinWeb" > /dev/null 2>&1
+            base64 -w0 release.jks > keystore.b64
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
+            git add keystore.b64
+            git commit -m "Add signing key" > /dev/null
+            git push > /dev/null 2>&1 || true
+          fi
+          base64 -d keystore.b64 > release.jks
       - name: Files
         run: |
           mkdir -p app/src/main/java/com/svwvdbxyhx/beinweb
@@ -43,8 +55,22 @@ jobs:
               applicationId "com.svwvdbxyhx.beinweb"
               minSdk 24
               targetSdk 34
-              versionCode 4
-              versionName "1.3"
+              versionCode 5
+              versionName "1.4"
+            }
+            signingConfigs {
+              release {
+                storeFile file("../release.jks")
+                storePassword "beinsports"
+                keyAlias "app"
+                keyPassword "beinsports"
+              }
+            }
+            buildTypes {
+              release {
+                minifyEnabled false
+                signingConfig signingConfigs.release
+              }
             }
             compileOptions {
               sourceCompatibility JavaVersion.VERSION_17
@@ -130,10 +156,10 @@ jobs:
           }
           XEOF
       - name: Build
-        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true; gradle assembleDebug --no-daemon
+        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true; gradle assembleRelease --no-daemon
       - name: Release
-        run: cp app/build/outputs/apk/debug/app-debug.apk channels-1.3.apk
+        run: cp app/build/outputs/apk/release/app-release.apk channels-1.4.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3
-          files: channels-1.3.apk
+          tag_name: v1.4
+          files: channels-1.4.apk
