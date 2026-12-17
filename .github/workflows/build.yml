@@ -43,8 +43,8 @@ jobs:
               applicationId "com.svwvdbxyhx.beinweb"
               minSdk 24
               targetSdk 34
-              versionCode 3
-              versionName "1.2"
+              versionCode 4
+              versionName "1.3"
             }
             compileOptions {
               sourceCompatibility JavaVersion.VERSION_17
@@ -56,7 +56,7 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.INTERNET" />
-            <application android:label="beIN Sports" android:supportsRtl="true">
+            <application android:label="القنوات" android:supportsRtl="true">
               <activity android:name=".MainActivity" android:exported="true"
                   android:configChanges="orientation|screenSize|keyboardHidden">
                 <intent-filter>
@@ -71,34 +71,59 @@ jobs:
           package com.svwvdbxyhx.beinweb;
           import android.annotation.SuppressLint;
           import android.app.Activity;
+          import android.content.Intent;
+          import android.net.Uri;
           import android.os.Bundle;
           import android.view.View;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
+          import android.widget.Button;
           import android.widget.LinearLayout;
-          import android.widget.ProgressBar;
+          import android.widget.TextView;
           public class MainActivity extends Activity {
             WebView w;
+            LinearLayout home;
             @SuppressLint("SetJavaScriptEnabled") @Override protected void onCreate(Bundle b) {
               super.onCreate(b);
-              LinearLayout r = new LinearLayout(this);
-              r.setOrientation(LinearLayout.VERTICAL);
-              ProgressBar p = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-              p.setMax(100);
               w = new WebView(this);
               w.getSettings().setJavaScriptEnabled(true);
               w.getSettings().setDomStorageEnabled(true);
               w.getSettings().setUseWideViewPort(true);
               w.getSettings().setLoadWithOverviewMode(true);
-              w.setWebViewClient(new WebViewClient() {
-                @Override public void onPageFinished(WebView v, String u) { p.setVisibility(View.GONE); }
-              });
-              r.addView(p, new LinearLayout.LayoutParams(-1, 6));
-              r.addView(w, new LinearLayout.LayoutParams(-1, 0, 1f));
-              setContentView(r);
-              if (b != null) w.restoreState(b); else w.loadUrl("https://www.beinsports.com/");
+              w.getSettings().setMediaPlaybackRequiresUserGesture(false);
+              w.setWebViewClient(new WebViewClient());
+              home = new LinearLayout(this);
+              home.setOrientation(LinearLayout.VERTICAL);
+              home.setPadding(48, 96, 48, 48);
+              TextView t = new TextView(this);
+              t.setText("القنوات");
+              t.setTextSize(22);
+              t.setPadding(0, 0, 0, 32);
+              home.addView(t);
+              add("beIN Sports", "https://www.beinsports.com/", false);
+              add("ON Sport", "https://www.youtube.com/@ONSporteg/live", true);
+              setContentView(home);
             }
-            @Override public void onBackPressed() { if (w.canGoBack()) w.goBack(); else super.onBackPressed(); }
+            void add(String label, final String u, final boolean external) {
+              Button btn = new Button(this);
+              btn.setText(label);
+              btn.setTextSize(18);
+              btn.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                  if (external) {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); return; } catch (Exception e) { }
+                  }
+                  setContentView(w);
+                  w.loadUrl(u);
+                }
+              });
+              home.addView(btn, new LinearLayout.LayoutParams(-1, -2));
+            }
+            @Override public void onBackPressed() {
+              if (w != null && w.getParent() != null) {
+                if (w.canGoBack()) w.goBack(); else setContentView(home);
+              } else super.onBackPressed();
+            }
             @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); w.saveState(o); }
             @Override protected void onPause() { super.onPause(); w.onPause(); }
             @Override protected void onResume() { super.onResume(); w.onResume(); }
@@ -107,8 +132,8 @@ jobs:
       - name: Build
         run: yes | sdkmanager --licenses > /dev/null 2>&1 || true; gradle assembleDebug --no-daemon
       - name: Release
-        run: cp app/build/outputs/apk/debug/app-debug.apk bein-sports-webview-1.2.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk channels-1.3.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2
-          files: bein-sports-webview-1.2.apk
+          tag_name: v1.3
+          files: channels-1.3.apk
