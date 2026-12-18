@@ -44,6 +44,11 @@ jobs:
             id 'com.android.application' version '8.5.2' apply false
           }
           XEOF
+          cat > gradle.properties <<'XEOF'
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          android.nonTransitiveRClass=true
+          XEOF
           cat > app/build.gradle <<'XEOF'
           plugins {
             id 'com.android.application'
@@ -55,8 +60,8 @@ jobs:
               applicationId "com.svwvdbxyhx.beinweb"
               minSdk 24
               targetSdk 34
-              versionCode 8
-              versionName "1.7"
+              versionCode 9
+              versionName "2.0"
             }
             signingConfigs {
               release {
@@ -77,12 +82,18 @@ jobs:
               targetCompatibility JavaVersion.VERSION_17
             }
           }
+          dependencies {
+            implementation 'androidx.media3:media3-exoplayer:1.3.1'
+            implementation 'androidx.media3:media3-exoplayer-hls:1.3.1'
+            implementation 'androidx.media3:media3-ui:1.3.1'
+          }
           XEOF
           cat > app/src/main/AndroidManifest.xml <<'XEOF'
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.INTERNET" />
-            <application android:label="القنوات" android:supportsRtl="true" android:usesCleartextTraffic="true">
+            <application android:label="القنوات" android:supportsRtl="true" android:usesCleartextTraffic="true"
+                android:theme="@android:style/Theme.Material.Light.NoActionBar">
               <activity android:name=".MainActivity" android:exported="true"
                   android:configChanges="orientation|screenSize|keyboardHidden">
                 <intent-filter>
@@ -90,6 +101,8 @@ jobs:
                   <category android:name="android.intent.category.LAUNCHER" />
                 </intent-filter>
               </activity>
+              <activity android:name=".PlayerActivity" android:exported="false"
+                  android:configChanges="orientation|screenSize|keyboardHidden" />
             </application>
           </manifest>
           XEOF
@@ -97,20 +110,33 @@ jobs:
           package com.svwvdbxyhx.beinweb;
           import android.annotation.SuppressLint;
           import android.app.Activity;
+          import android.content.Intent;
           import android.os.Bundle;
           import android.view.View;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
-          import android.widget.Button;
+          import android.widget.AdapterView;
+          import android.widget.ArrayAdapter;
           import android.widget.LinearLayout;
-          import android.widget.ScrollView;
+          import android.widget.ListView;
           import android.widget.TextView;
+          import java.io.BufferedReader;
+          import java.io.InputStreamReader;
+          import java.net.HttpURLConnection;
+          import java.net.URL;
+          import java.util.ArrayList;
           public class MainActivity extends Activity {
             static final String UA = "Mozilla/5.0 (Linux; Android 13; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
+            static final String[] CC = {"eg","sa","ae","qa","kw","bh","om","jo","lb","sy","iq","ma","dz","tn","ly","sd","ye","ps"};
+            static final String[] WN = {"beIN Sports","ON Sport","إذاعة القرآن الكريم","Al Ghad News","ON TV News","النيل للأخبار","CBC News"};
+            static final String[] WU = {"https://www.beinsports.com/","https://www.youtube.com/embed/live_stream?channel=UCo2TvjBHS1BtyIkeGGTMe6w","https://www.holyquranradio.com/?m=1","https://alghadnews.live","https://on.tv24.news/live","https://www.nile.tv/live","https://www.cbcnews.eg/live"};
+            static final boolean[] WP = {false, true, false, false, false, false, false};
             WebView w;
-            ScrollView sc;
-            LinearLayout home;
+            ArrayAdapter<String> ad;
+            TextView status;
+            final ArrayList<String> names = new ArrayList<String>();
+            final ArrayList<String> urls = new ArrayList<String>();
             @SuppressLint("SetJavaScriptEnabled") @Override protected void onCreate(Bundle b) {
               super.onCreate(b);
               w = new WebView(this);
@@ -122,60 +148,130 @@ jobs:
               w.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
               w.getSettings().setUserAgentString(UA);
               w.setWebViewClient(new WebViewClient());
-              home = new LinearLayout(this);
-              home.setOrientation(LinearLayout.VERTICAL);
-              home.setPadding(48, 96, 48, 48);
+              LinearLayout root = new LinearLayout(this);
+              root.setOrientation(LinearLayout.VERTICAL);
               TextView t = new TextView(this);
               t.setText("القنوات");
               t.setTextSize(22);
-              t.setPadding(0, 0, 0, 32);
-              home.addView(t);
-              add("beIN Sports", "https://www.beinsports.com/", false);
-              add("ON Sport", "https://www.youtube.com/embed/live_stream?channel=UCo2TvjBHS1BtyIkeGGTMe6w", true);
-              add("إذاعة القرآن الكريم", "https://www.holyquranradio.com/?m=1", false);
-              add("Al Ghad News", "https://alghadnews.live", false);
-              add("ON TV News", "https://on.tv24.news/live", false);
-              add("النيل للأخبار", "https://www.nile.tv/live", false);
-              add("CBC News", "https://www.cbcnews.eg/live", false);
-              sc = new ScrollView(this);
-              sc.addView(home);
-              setContentView(sc);
-            }
-            void add(String label, final String u, final boolean player) {
-              Button btn = new Button(this);
-              btn.setText(label);
-              btn.setTextSize(18);
-              btn.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                  setContentView(w);
-                  if (player) {
-                    String html = "<html><body style='margin:0;background:#000'>"
-                        + "<iframe width='100%' height='100%' src='" + u + "&autoplay=1' "
-                        + "frameborder='0' allow='autoplay; encrypted-media' allowfullscreen></iframe>"
-                        + "</body></html>";
-                    w.loadDataWithBaseURL("https://www.youtube.com", html, "text/html", "utf-8", null);
+              t.setPadding(48, 72, 48, 16);
+              root.addView(t);
+              status = new TextView(this);
+              status.setText("جارٍ تحميل القنوات...");
+              status.setPadding(48, 0, 48, 16);
+              root.addView(status);
+              ListView list = new ListView(this);
+              for (int i = 0; i < WN.length; i++) {
+                names.add(WN[i]);
+                urls.add(WU[i]);
+              }
+              ad = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, names);
+              list.setAdapter(ad);
+              list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+                @Override public void onItemClick(AdapterView<?> p, View v, int pos, long id) {
+                  if (pos < WN.length) {
+                    openWeb(WU[pos], WP[pos]);
                   } else {
-                    w.loadUrl(u);
+                    Intent it = new Intent(MainActivity.this, PlayerActivity.class);
+                    it.putExtra("url", urls.get(pos));
+                    it.putExtra("name", names.get(pos));
+                    startActivity(it);
                   }
                 }
               });
-              home.addView(btn, new LinearLayout.LayoutParams(-1, -2));
+              root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1f));
+              setContentView(root);
+              new Thread(new Runnable() {
+                @Override public void run() { loadLists(); }
+              }).start();
+            }
+            void loadLists() {
+              final ArrayList<String> n2 = new ArrayList<String>();
+              final ArrayList<String> u2 = new ArrayList<String>();
+              for (int i = 0; i < CC.length; i++) {
+                try {
+                  HttpURLConnection c = (HttpURLConnection) new URL("https://iptv-org.github.io/iptv/countries/" + CC[i] + ".m3u").openConnection();
+                  c.setConnectTimeout(15000);
+                  c.setReadTimeout(20000);
+                  c.setRequestProperty("User-Agent", UA);
+                  BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), "UTF-8"));
+                  String line;
+                  String pending = null;
+                  while ((line = r.readLine()) != null) {
+                    line = line.trim();
+                    if (line.startsWith("#EXTINF")) {
+                      int k = line.lastIndexOf(",");
+                      pending = k >= 0 ? line.substring(k + 1).trim() : "قناة";
+                    } else if (line.startsWith("http") && pending != null) {
+                      n2.add(pending);
+                      u2.add(line);
+                      pending = null;
+                    }
+                  }
+                  r.close();
+                } catch (Exception e) { }
+              }
+              runOnUiThread(new Runnable() {
+                @Override public void run() {
+                  names.addAll(n2);
+                  urls.addAll(u2);
+                  ad.notifyDataSetChanged();
+                  status.setText("القنوات: " + n2.size() + " قناة إضافية");
+                }
+              });
+            }
+            void openWeb(String u, boolean player) {
+              setContentView(w);
+              if (player) {
+                String html = "<html><body style='margin:0;background:#000'>"
+                    + "<iframe width='100%' height='100%' src='" + u + "&autoplay=1' "
+                    + "frameborder='0' allow='autoplay; encrypted-media' allowfullscreen></iframe>"
+                    + "</body></html>";
+                w.loadDataWithBaseURL("https://www.youtube.com", html, "text/html", "utf-8", null);
+              } else {
+                w.loadUrl(u);
+              }
             }
             @Override public void onBackPressed() {
-              if (w != null && w.getParent() != null) {
-                if (w.canGoBack()) w.goBack(); else setContentView(sc);
-              } else super.onBackPressed();
+              if (w.getParent() != null) {
+                if (w.canGoBack()) { w.goBack(); return; }
+              }
+              super.onBackPressed();
             }
             @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); w.saveState(o); }
             @Override protected void onPause() { super.onPause(); w.onPause(); }
             @Override protected void onResume() { super.onResume(); w.onResume(); }
           }
           XEOF
+          cat > app/src/main/java/com/svwvdbxyhx/beinweb/PlayerActivity.java <<'XEOF'
+          package com.svwvdbxyhx.beinweb;
+          import android.app.Activity;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import androidx.media3.common.MediaItem;
+          import androidx.media3.exoplayer.ExoPlayer;
+          import androidx.media3.ui.PlayerView;
+          public class PlayerActivity extends Activity {
+            ExoPlayer p;
+            @Override protected void onCreate(Bundle b) {
+              super.onCreate(b);
+              String u = getIntent().getStringExtra("url");
+              PlayerView pv = new PlayerView(this);
+              setContentView(pv);
+              p = new ExoPlayer.Builder(this).build();
+              pv.setPlayer(p);
+              p.setMediaItem(MediaItem.fromUri(Uri.parse(u)));
+              p.setPlayWhenReady(true);
+              p.prepare();
+            }
+            @Override protected void onPause() { super.onPause(); if (p != null) p.pause(); }
+            @Override protected void onDestroy() { if (p != null) p.release(); super.onDestroy(); }
+          }
+          XEOF
       - name: Build
         run: yes | sdkmanager --licenses > /dev/null 2>&1 || true; gradle assembleRelease --no-daemon
       - name: Release
-        run: cp app/build/outputs/apk/release/app-release.apk channels-1.7.apk
+        run: cp app/build/outputs/apk/release/app-release.apk channels-2.0.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.7
-          files: channels-1.7.apk
+          tag_name: v2.0
+          files: channels-2.0.apk
