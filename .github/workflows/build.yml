@@ -60,8 +60,8 @@ jobs:
               applicationId "com.svwvdbxyhx.beinweb"
               minSdk 24
               targetSdk 34
-              versionCode 11
-              versionName "2.2"
+              versionCode 12
+              versionName "2.3"
             }
             signingConfigs {
               release {
@@ -88,266 +88,332 @@ jobs:
             implementation 'androidx.media3:media3-ui:1.3.1'
           }
           XEOF
-          cat > app/src/main/AndroidManifest.xml <<'XEOF'
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-            <uses-permission android:name="android.permission.INTERNET" />
-            <application android:label="القنوات" android:supportsRtl="true" android:usesCleartextTraffic="true"
-                android:theme="@android:style/Theme.Material.Light.NoActionBar">
-              <activity android:name=".MainActivity" android:exported="true"
-                  android:configChanges="orientation|screenSize|keyboardHidden">
-                <intent-filter>
-                  <action android:name="android.intent.action.MAIN" />
-                  <category android:name="android.intent.category.LAUNCHER" />
-                </intent-filter>
-              </activity>
-              <activity android:name=".PlayerActivity" android:exported="false"
-                  android:configChanges="orientation|screenSize|keyboardHidden" />
-            </application>
-          </manifest>
-          XEOF
-          cat > app/src/main/java/com/svwvdbxyhx/beinweb/MainActivity.java <<'XEOF'
-          package com.svwvdbxyhx.beinweb;
-          import android.app.Activity;
-          import android.content.Intent;
-          import android.os.Bundle;
-          import android.view.View;
-          import android.widget.AdapterView;
-          import android.widget.ArrayAdapter;
-          import android.widget.LinearLayout;
-          import android.widget.ListView;
-          import android.widget.TextView;
-          import java.io.BufferedReader;
-          import java.io.InputStreamReader;
-          import java.net.HttpURLConnection;
-          import java.net.URL;
-          import java.util.ArrayList;
-          public class MainActivity extends Activity {
-            static final String UA = "Mozilla/5.0 (Linux; Android 13; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
-            static final String[] CC = {"eg","sa","ae","qa","kw","bh","om","jo","lb","sy","iq","ma","dz","tn","ly","sd","ye","ps"};
-            ArrayAdapter<String> ad;
-            TextView status;
-            final ArrayList<String> names = new ArrayList<String>();
-            final ArrayList<String> urls = new ArrayList<String>();
-            @Override protected void onCreate(Bundle b) {
-              super.onCreate(b);
-              LinearLayout root = new LinearLayout(this);
-              root.setOrientation(LinearLayout.VERTICAL);
-              TextView t = new TextView(this);
-              t.setText("القنوات");
-              t.setTextSize(22);
-              t.setPadding(48, 72, 48, 16);
-              root.addView(t);
-              status = new TextView(this);
-              status.setText("جارٍ تحميل القنوات...");
-              status.setPadding(48, 0, 48, 16);
-              root.addView(status);
-              ListView list = new ListView(this);
-              ad = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, names);
-              list.setAdapter(ad);
-              list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-                @Override public void onItemClick(AdapterView<?> p, View v, int pos, long id) {
-                  Intent it = new Intent(MainActivity.this, PlayerActivity.class);
-                  it.putExtra("url", urls.get(pos));
-                  startActivity(it);
-                }
-              });
-              root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1f));
-              setContentView(root);
-              new Thread(new Runnable() {
-                @Override public void run() { loadLists(); }
-              }).start();
-            }
-            void loadLists() {
-              final ArrayList<String> n2 = new ArrayList<String>();
-              final ArrayList<String> u2 = new ArrayList<String>();
-              for (int i = 0; i < CC.length; i++) {
-                try {
-                  HttpURLConnection c = (HttpURLConnection) new URL("https://iptv-org.github.io/iptv/countries/" + CC[i] + ".m3u").openConnection();
-                  c.setConnectTimeout(15000);
-                  c.setReadTimeout(20000);
-                  c.setRequestProperty("User-Agent", UA);
-                  BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), "UTF-8"));
-                  String line;
-                  String pending = null;
-                  boolean all = CC[i].equals("eg");
-                  while ((line = r.readLine()) != null) {
-                    line = line.trim();
-                    if (line.startsWith("#EXTINF")) {
-                      int k = line.lastIndexOf(",");
-                      pending = k >= 0 ? line.substring(k + 1).trim() : "قناة";
-                    } else if (line.startsWith("http") && pending != null) {
-                      if (all || isSport(pending)) {
-                        n2.add(pending);
-                        u2.add(line);
-                      }
-                      pending = null;
-                    }
-                  }
-                  r.close();
-                } catch (Exception e) { }
-              }
-              runOnUiThread(new Runnable() {
-                @Override public void run() {
-                  names.addAll(n2);
-                  urls.addAll(u2);
-                  ad.notifyDataSetChanged();
-                  status.setText("قنوات رياضية ومصرية: " + n2.size());
-                }
-              });
-            }
-            static boolean isSport(String n) {
-              String s = n.toLowerCase();
-              return s.contains("sport") || s.contains("\u0633\u0628\u0648\u0631\u062a")
-                  || s.contains("\u0631\u064a\u0627\u0636") || s.contains("\u0643\u0648\u0631\u0629")
-                  || s.contains("kora") || s.contains("ssc");
-            }
-          }
-          XEOF
-          cat > app/src/main/java/com/svwvdbxyhx/beinweb/PlayerActivity.java <<'XEOF'
-          package com.svwvdbxyhx.beinweb;
-          import android.app.Activity;
-          import android.app.AlertDialog;
-          import android.content.DialogInterface;
-          import android.net.Uri;
-          import android.os.Bundle;
-          import android.view.View;
-          import android.widget.Button;
-          import android.widget.FrameLayout;
-          import android.widget.LinearLayout;
-          import androidx.media3.common.MediaItem;
-          import androidx.media3.exoplayer.ExoPlayer;
-          import androidx.media3.ui.AspectRatioFrameLayout;
-          import androidx.media3.ui.PlayerView;
-          public class PlayerActivity extends Activity {
-            ExoPlayer p;
-            PlayerView pv;
-            boolean full = false;
-            @Override protected void onCreate(Bundle b) {
-              super.onCreate(b);
-              String u = getIntent().getStringExtra("url");
-              FrameLayout root = new FrameLayout(this);
-              pv = new PlayerView(this);
-              root.addView(pv, new FrameLayout.LayoutParams(-1, -1));
-              LinearLayout bar = new LinearLayout(this);
-              FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(-2, -2);
-              blp.gravity = 53;
-              bar.setLayoutParams(blp);
-              Button q = new Button(this);
-              q.setText("الجودة");
-              q.setTextSize(12);
-              Button f = new Button(this);
-              f.setText("ملء الشاشة");
-              f.setTextSize(12);
-              bar.addView(q);
-              bar.addView(f);
-              root.addView(bar);
-              setContentView(root);
-              p = new ExoPlayer.Builder(this).build();
-              pv.setPlayer(p);
-              p.setMediaItem(MediaItem.fromUri(Uri.parse(u)));
-              p.setPlayWhenReady(true);
-              p.prepare();
-              q.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { choose(); }
-              });
-              f.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { toggle(); }
-              });
-            }
-            void choose() {
-              final String[] items = {"تلقائي (أفضل جودة)", "1080p", "720p", "480p", "240p"};
-              new AlertDialog.Builder(this).setTitle("اختر الجودة").setItems(items, new DialogInterface.OnClickListener() {
-                @Override public void onClick(DialogInterface d, int i) {
-                  int w = Integer.MAX_VALUE;
-                  int h = Integer.MAX_VALUE;
-                  if (i == 1) { w = 1920; h = 1080; }
-                  if (i == 2) { w = 1280; h = 720; }
-                  if (i == 3) { w = 854; h = 480; }
-                  if (i == 4) { w = 426; h = 240; }
-                  p.setTrackSelectionParameters(p.getTrackSelectionParameters().buildUpon().setMaxVideoSize(w, h).build());
-                }
-              }).show();
-            }
-            void toggle() {
-              full = !full;
-              if (full) {
-                pv.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FILL);
-                getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
-              } else {
-                pv.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIT);
-                getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
-              }
-            }
-            @Override protected void onPause() { super.onPause(); if (p != null) p.pause(); }
-            @Override protected void onDestroy() { if (p != null) p.release(); super.onDestroy(); }
-          }
-          XEOF
-      - name: Build
-        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true; gradle assembleRelease --no-daemon
-      - name: Release
-        run: cp app/build/outputs/apk/release/app-release.apk channels-2.2.apk
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v2.2
-          files: channels-2.2.apkناة إضافية");
-                }
-              });
-            }
-            void openWeb(String u, boolean player) {
-              setContentView(w);
-              if (player) {
-                String html = "<html><body style='margin:0;background:#000'>"
-                    + "<iframe width='100%' height='100%' src='" + u + "&autoplay=1' "
-                    + "frameborder='0' allow='autoplay; encrypted-media' allowfullscreen></iframe>"
-                    + "</body></html>";
-                w.loadDataWithBaseURL("https://www.youtube.com", html, "text/html", "utf-8", null);
-              } else {
-                w.loadUrl(u);
-              }
-            }
-            @Override public void onBackPressed() {
-              if (w.getParent() != null) {
-                if (w.canGoBack()) { w.goBack(); return; }
-              }
-              super.onBackPressed();
-            }
-            @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); w.saveState(o); }
-            @Override protected void onPause() { super.onPause(); w.onPause(); }
-            @Override protected void onResume() { super.onResume(); w.onResume(); }
-          }
-          XEOF
-          cat > app/src/main/java/com/svwvdbxyhx/beinweb/PlayerActivity.java <<'XEOF'
-          package com.svwvdbxyhx.beinweb;
-          import android.app.Activity;
-          import android.net.Uri;
-          import android.os.Bundle;
-          import androidx.media3.common.MediaItem;
-          import androidx.media3.exoplayer.ExoPlayer;
-          import androidx.media3.ui.PlayerView;
-          public class PlayerActivity extends Activity {
-            ExoPlayer p;
-            @Override protected void onCreate(Bundle b) {
-              super.onCreate(b);
-              String u = getIntent().getStringExtra("url");
-              PlayerView pv = new PlayerView(this);
-              setContentView(pv);
-              p = new ExoPlayer.Builder(this).build();
-              pv.setPlayer(p);
-              p.setMediaItem(MediaItem.fromUri(Uri.parse(u)));
-              p.setPlayWhenReady(true);
-              p.prepare();
-            }
-            @Override protected void onPause() { super.onPause(); if (p != null) p.pause(); }
-            @Override protected void onDestroy() { if (p != null) p.release(); super.onDestroy(); }
-          }
-          XEOF
-      - name: Build
-        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true; gradle assembleRelease --no-daemon
-      - name: Release
-        run: cp app/build/outputs/apk/release/app-release.apk channels-2.0.apk
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v2.0
-          files: channels-2.0.apk
+          cat > app/src/main/AndroidManifest.xml`):
+          cat > app/src/main/AndroidManifest.xml <<'XEOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <application android:label="القنوات" android:supportsRtl="true" android:usesCleartextTraffic="true"
+                android:theme="@android:style/Theme.Material.NoActionBar">
+              <activity android:name=".MainActivity" android:exported="true"
+                  android:configChanges="orientation|screenSize|keyboardHidden">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN" />
+                  <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+              </activity>
+              <activity android:name=".PlayerActivity" android:exported="false"
+                  android:configChanges="orientation|screenSize|keyboardHidden" />
+            </application>
+          </manifest>
+          XEOF
+          cat > app/src/main/java/com/svwvdbxyhx/beinweb/MainActivity.java <<'XEOF'
+          package com.svwvdbxyhx.beinweb;
+          import android.app.Activity;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.graphics.Color;
+          import android.graphics.Typeface;
+          import android.graphics.drawable.ColorDrawable;
+          import android.graphics.drawable.GradientDrawable;
+          import android.os.Bundle;
+          import android.text.Editable;
+          import android.text.TextUtils;
+          import android.text.TextWatcher;
+          import android.view.Gravity;
+          import android.view.View;
+          import android.view.ViewGroup;
+          import android.widget.AdapterView;
+          import android.widget.BaseAdapter;
+          import android.widget.EditText;
+          import android.widget.LinearLayout;
+          import android.widget.ListView;
+          import android.widget.TextView;
+          import java.io.BufferedReader;
+          import java.io.InputStreamReader;
+          import java.net.HttpURLConnection;
+          import java.net.URL;
+          import java.util.ArrayList;
+          public class MainActivity extends Activity {
+            static final String UA = "Mozilla/5.0 (Linux; Android 13; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
+            static final String[] CC = {"eg","sa","ae","qa","kw","bh","om","jo","lb","sy","iq","ma","dz","tn","ly","sd","ye","ps"};
+            static final int BG = 0xFF0B0E14, CARD = 0xFF151B24, TXT = 0xFFF1F5F9, SUB = 0xFF7C8798, LIVE = 0xFFE11D48;
+            final ArrayList<String> allN = new ArrayList<String>();
+            final ArrayList<String> allU = new ArrayList<String>();
+            final ArrayList<String> names = new ArrayList<String>();
+            final ArrayList<String> urls = new ArrayList<String>();
+            BaseAdapter ad;
+            TextView status;
+            static int dp(Context c, float v) { return (int) (v * c.getResources().getDisplayMetrics().density); }
+            static GradientDrawable box(int color, float radius, Context c) {
+              GradientDrawable g = new GradientDrawable();
+              g.setColor(color);
+              g.setCornerRadius(dp(c, radius));
+              return g;
+            }
+            @Override protected void onCreate(Bundle b) {
+              super.onCreate(b);
+              LinearLayout root = new LinearLayout(this);
+              root.setOrientation(LinearLayout.VERTICAL);
+              root.setBackgroundColor(BG);
+              root.setPadding(dp(this, 16), dp(this, 44), dp(this, 16), 0);
+              TextView title = new TextView(this);
+              title.setText("القنوات");
+              title.setTextColor(TXT);
+              title.setTextSize(26);
+              title.setTypeface(Typeface.DEFAULT_BOLD);
+              root.addView(title);
+              TextView sub = new TextView(this);
+              sub.setText("بث مباشر • رياضة ومصرية");
+              sub.setTextColor(SUB);
+              sub.setTextSize(12);
+              sub.setPadding(0, dp(this, 4), 0, dp(this, 16));
+              root.addView(sub);
+              final EditText search = new EditText(this);
+              search.setHint("ابحث عن قناة");
+              search.setHintTextColor(SUB);
+              search.setTextColor(TXT);
+              search.setTextSize(14);
+              search.setSingleLine(true);
+              search.setPadding(dp(this, 16), dp(this, 12), dp(this, 16), dp(this, 12));
+              search.setBackground(box(CARD, 12, this));
+              root.addView(search);
+              status = new TextView(this);
+              status.setText("جارٍ تحميل القنوات...");
+              status.setTextColor(SUB);
+              status.setTextSize(12);
+              status.setPadding(0, dp(this, 12), 0, dp(this, 6));
+              root.addView(status);
+              ListView list = new ListView(this);
+              list.setDivider(null);
+              list.setDividerHeight(dp(this, 8));
+              list.setSelector(new ColorDrawable(0));
+              list.setVerticalScrollBarEnabled(false);
+              list.setClipToPadding(false);
+              list.setPadding(0, dp(this, 4), 0, dp(this, 16));
+              ad = new BaseAdapter() {
+                @Override public int getCount() { return names.size(); }
+                @Override public Object getItem(int i) { return names.get(i); }
+                @Override public long getItemId(int i) { return i; }
+                @Override public View getView(int i, View v, ViewGroup p) {
+                  LinearLayout row = new LinearLayout(MainActivity.this);
+                  row.setOrientation(LinearLayout.HORIZONTAL);
+                  row.setGravity(Gravity.CENTER_VERTICAL);
+                  row.setPadding(dp(MainActivity.this, 16), dp(MainActivity.this, 15), dp(MainActivity.this, 16), dp(MainActivity.this, 15));
+                  row.setBackground(box(CARD, 14, MainActivity.this));
+                  TextView n = new TextView(MainActivity.this);
+                  n.setText(names.get(i));
+                  n.setTextColor(TXT);
+                  n.setTextSize(14);
+                  n.setSingleLine(true);
+                  n.setEllipsize(TextUtils.TruncateAt.END);
+                  row.addView(n, new LinearLayout.LayoutParams(0, -2, 1f));
+                  TextView chip = new TextView(MainActivity.this);
+                  chip.setText("مباشر");
+                  chip.setTextColor(Color.WHITE);
+                  chip.setTextSize(9);
+                  chip.setGravity(Gravity.CENTER);
+                  chip.setPadding(dp(MainActivity.this, 9), dp(MainActivity.this, 3), dp(MainActivity.this, 9), dp(MainActivity.this, 3));
+                  chip.setBackground(box(LIVE, 20, MainActivity.this));
+                  row.addView(chip);
+                  return row;
+                }
+              };
+              list.setAdapter(ad);
+              list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+                @Override public void onItemClick(AdapterView<?> p, View v, int pos, long id) {
+                  Intent it = new Intent(MainActivity.this, PlayerActivity.class);
+                  it.putExtra("url", urls.get(pos));
+                  it.putExtra("name", names.get(pos));
+                  startActivity(it);
+                }
+              });
+              root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1f));
+              setContentView(root);
+              search.addTextChangedListener(new TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+                @Override public void onTextChanged(CharSequence s, int a, int b, int c) { filter(s.toString()); }
+                @Override public void afterTextChanged(Editable s) { }
+              });
+              new Thread(new Runnable() {
+                @Override public void run() { loadLists(); }
+              }).start();
+            }
+            void filter(String q) {
+              names.clear();
+              urls.clear();
+              String s = q.trim().toLowerCase();
+              for (int i = 0; i < allN.size(); i++) {
+                if (s.length() == 0 || allN.get(i).toLowerCase().contains(s)) {
+                  names.add(allN.get(i));
+                  urls.add(allU.get(i));
+                }
+              }
+              ad.notifyDataSetChanged();
+            }
+            void loadLists() {
+              for (int i = 0; i < CC.length; i++) {
+                try {
+                  HttpURLConnection c = (HttpURLConnection) new URL("https://iptv-org.github.io/iptv/countries/" + CC[i] + ".m3u").openConnection();
+                  c.setConnectTimeout(15000);
+                  c.setReadTimeout(20000);
+                  c.setRequestProperty("User-Agent", UA);
+                  BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), "UTF-8"));
+                  String line;
+                  String pending = null;
+                  boolean all = CC[i].equals("eg");
+                  while ((line = r.readLine()) != null) {
+                    line = line.trim();
+                    if (line.startsWith("#EXTINF")) {
+                      int k = line.lastIndexOf(",");
+                      pending = k >= 0 ? line.substring(k + 1).trim() : "قناة";
+                    } else if (line.startsWith("http") && pending != null) {
+                      if (all || isSport(pending)) {
+                        allN.add(pending);
+                        allU.add(line);
+                      }
+                      pending = null;
+                    }
+                  }
+                  r.close();
+                } catch (Exception e) { }
+              }
+              runOnUiThread(new Runnable() {
+                @Override public void run() {
+                  filter("");
+                  status.setText(allN.size() + " قناة متاحة");
+                }
+              });
+            }
+            static boolean isSport(String n) {
+              String s = n.toLowerCase();
+              return s.contains("sport") || s.contains("\u0633\u0628\u0648\u0631\u062a")
+                  || s.contains("\u0631\u064a\u0627\u0636") || s.contains("\u0643\u0648\u0631\u0629")
+                  || s.contains("kora") || s.contains("ssc");
+            }
+          }
+          XEOF
+          cat > app/src/main/java/com/svwvdbxyhx/beinweb/PlayerActivity.java <<'XEOF'
+          package com.svwvdbxyhx.beinweb;
+          import android.app.Activity;
+          import android.app.AlertDialog;
+          import android.content.Context;
+          import android.content.DialogInterface;
+          import android.graphics.Color;
+          import android.graphics.drawable.GradientDrawable;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.view.Gravity;
+          import android.view.View;
+          import android.widget.Button;
+          import android.widget.FrameLayout;
+          import android.widget.LinearLayout;
+          import android.widget.TextView;
+          import androidx.media3.common.MediaItem;
+          import androidx.media3.exoplayer.ExoPlayer;
+          import androidx.media3.ui.AspectRatioFrameLayout;
+          import androidx.media3.ui.PlayerView;
+          public class PlayerActivity extends Activity {
+            ExoPlayer p;
+            PlayerView pv;
+            boolean full = false;
+            static int dp(Context c, float v) { return (int) (v * c.getResources().getDisplayMetrics().density); }
+            GradientDrawable pill(int color) {
+              GradientDrawable g = new GradientDrawable();
+              g.setColor(color);
+              g.setCornerRadius(dp(this, 22));
+              return g;
+            }
+            @Override protected void onCreate(Bundle b) {
+              super.onCreate(b);
+              String u = getIntent().getStringExtra("url");
+              String nm = getIntent().getStringExtra("name");
+              FrameLayout root = new FrameLayout(this);
+              root.setBackgroundColor(Color.BLACK);
+              pv = new PlayerView(this);
+              root.addView(pv, new FrameLayout.LayoutParams(-1, -1));
+              LinearLayout bar = new LinearLayout(this);
+              bar.setOrientation(LinearLayout.HORIZONTAL);
+              bar.setGravity(Gravity.CENTER_VERTICAL);
+              bar.setPadding(dp(this, 12), dp(this, 10), dp(this, 12), dp(this, 10));
+              FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(-1, -2);
+              blp.gravity = Gravity.TOP;
+              bar.setLayoutParams(blp);
+              bar.setBackgroundColor(0xB3000000);
+              TextView t = new TextView(this);
+              t.setText(nm == null ? "" : nm);
+              t.setTextColor(0xFFF1F5F9);
+              t.setTextSize(13);
+              t.setSingleLine(true);
+              bar.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
+              Button q = new Button(this);
+              q.setText("الجودة");
+              q.setTextColor(Color.WHITE);
+              q.setTextSize(11);
+              q.setAllCaps(false);
+              q.setPadding(dp(this, 16), 0, dp(this, 16), 0);
+              q.setBackground(pill(0x33FFFFFF));
+              Button f = new Button(this);
+              f.setText("ملء الشاشة");
+              f.setTextColor(Color.WHITE);
+              f.setTextSize(11);
+              f.setAllCaps(false);
+              f.setPadding(dp(this, 16), 0, dp(this, 16), 0);
+              f.setBackground(pill(0x33FFFFFF));
+              LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-2, dp(this, 34));
+              bp.leftMargin = dp(this, 8);
+              bar.addView(q, bp);
+              LinearLayout.LayoutParams bp2 = new LinearLayout.LayoutParams(-2, dp(this, 34));
+              bp2.leftMargin = dp(this, 8);
+              bar.addView(f, bp2);
+              root.addView(bar);
+              setContentView(root);
+              p = new ExoPlayer.Builder(this).build();
+              pv.setPlayer(p);
+              p.setMediaItem(MediaItem.fromUri(Uri.parse(u)));
+              p.setPlayWhenReady(true);
+              p.prepare();
+              q.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { choose(); }
+              });
+              f.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { toggle(); }
+              });
+            }
+            void choose() {
+              final String[] items = {"تلقائي (أفضل جودة)", "1080p", "720p", "480p", "240p"};
+              new AlertDialog.Builder(this).setTitle("اختر الجودة").setItems(items, new DialogInterface.OnClickListener() {
+                @Override public void onClick(DialogInterface d, int i) {
+                  int w = Integer.MAX_VALUE;
+                  int h = Integer.MAX_VALUE;
+                  if (i == 1) { w = 1920; h = 1080; }
+                  if (i == 2) { w = 1280; h = 720; }
+                  if (i == 3) { w = 854; h = 480; }
+                  if (i == 4) { w = 426; h = 240; }
+                  p.setTrackSelectionParameters(p.getTrackSelectionParameters().buildUpon().setMaxVideoSize(w, h).build());
+                }
+              }).show();
+            }
+            void toggle() {
+              full = !full;
+              if (full) {
+                pv.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FILL);
+                getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+              } else {
+                pv.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIT);
+                getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
+              }
+            }
+            @Override protected void onPause() { super.onPause(); if (p != null) p.pause(); }
+            @Override protected void onDestroy() { if (p != null) p.release(); super.onDestroy(); }
+          }
+          XEOF
+      - name: Build
+        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true; gradle assembleRelease --no-daemon
+      - name: Release
+        run: cp app/build/outputs/apk/release/app-release.apk channels-2.3.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.3
+          files: channels-2.3.apk
