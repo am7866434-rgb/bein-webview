@@ -1,87 +1,187 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لايف سات — تحميل التطبيق</title>
-<meta name="description" content="لايف سات: تطبيق قنوات عربي مجاني — ٩٣ قناة في ٦ باقات، مشغّل داخلي، نافذة عائمة.">
+<meta name="description" content="لايف سات: تطبيق قنوات عربي مجاني — ٩٣ قناة في ٦ باقات، مشغّل داخلي، نافذة عائمة، بدون إعلانات.">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--gold:#FFC94D;--gold2:#FFE9A8;--bg:#120820;--card:#1E1030;--txt:#F5EEFF;--sub:#B9A8D0}
-body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#3A1B5E 0%,var(--bg) 60%);color:var(--txt);line-height:1.8;min-height:100vh}
-.wrap{max-width:920px;margin:0 auto;padding:28px 18px 60px}
-.hero{text-align:center;padding:34px 16px 26px;border-radius:26px;background:linear-gradient(160deg,#2A1345,#170A28);border:1px solid #3D2263;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-.logo{width:96px;height:96px;margin:0 auto 14px;border-radius:24px;display:grid;place-items:center;font-size:44px;background:linear-gradient(145deg,#FFC94D,#B8860B);box-shadow:0 12px 30px rgba(255,201,77,.28)}
-h1{font-size:34px;letter-spacing:.5px;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.dev{color:var(--gold);font-size:14px;letter-spacing:3px;margin-top:2px}
-.tag{color:var(--sub);font-size:15px;margin:12px auto 0;max-width:520px}
-.vip{display:inline-block;margin-top:14px;padding:7px 16px;border-radius:999px;font-size:12.5px;font-weight:700;color:#052E22;background:linear-gradient(90deg,#10B981,#34D399,#FFD24D)}
-.btn{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:17px 44px;border-radius:16px;font-size:19px;font-weight:800;color:#2A1A00;text-decoration:none;background:linear-gradient(135deg,#FFE9A8,#FFC94D);box-shadow:0 14px 34px rgba(255,201,77,.32);transition:.25s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(255,201,77,.45)}
-.ver{display:block;margin-top:12px;color:var(--sub);font-size:13px}
-h2{font-size:22px;margin:46px 0 18px;color:var(--gold2);text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid #33204F;border-radius:18px;padding:18px}
-.card b{display:block;color:var(--gold);font-size:15.5px;margin-bottom:6px}
-.card span{color:var(--sub);font-size:13.5px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--g:#FFC94D;--g2:#FFE9A8;--bg:#120820;--cd:#1E1030;--tx:#F5EEFF;--sb:#B9A8D0;--bd:#3D2263}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#0C0518;color:var(--tx);line-height:1.85;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 85% -5%,#4A1F78 0%,transparent 60%),radial-gradient(700px 500px at 5% 100%,#2A0F45 0%,transparent 60%),#0C0518}
+.glow{position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1;pointer-events:none;background:radial-gradient(circle,#FFC94D,transparent 70%);transition:transform .35s ease-out}
+.wrap{max-width:960px;margin:0 auto;padding:26px 16px 70px}
+.hero{position:relative;text-align:center;padding:36px 16px 30px;border-radius:28px;background:linear-gradient(165deg,#2E1549,#160A26);border:1px solid var(--bd);box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#FFC94D22,transparent 30%);animation:spin 9s linear infinite;z-index:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero>*{position:relative;z-index:1}
+.logo{width:98px;height:98px;margin:0 auto 14px;border-radius:26px;display:grid;place-items:center;font-size:46px;background:linear-gradient(145deg,#FFC94D,#B8860B);box-shadow:0 14px 34px rgba(255,201,77,.3);animation:float 3.6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+h1{font-size:36px;letter-spacing:.5px;background:linear-gradient(90deg,var(--g2),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dev{color:var(--g);font-size:13px;letter-spacing:4px;margin-top:2px}
+.tag{color:var(--sb);font-size:15px;margin:12px auto 0;max-width:540px}
+.vip{display:inline-block;margin-top:16px;padding:8px 18px;border-radius:999px;font-size:12.5px;font-weight:700;color:#052E22;background:linear-gradient(90deg,#10B981,#34D399,#FFD24D);background-size:200% 100%;animation:sh 3s linear infinite}
+@keyframes sh{to{background-position:200% 0}}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:18px 46px;border:0;border-radius:18px;font:800 19px/1 inherit;color:#2A1A00;cursor:pointer;background:linear-gradient(135deg,#FFE9A8,#FFC94D);box-shadow:0 16px 38px rgba(255,201,77,.34);transition:.25s;overflow:hidden}
+.btn:hover{transform:translateY(-3px);box-shadow:0 22px 46px rgba(255,201,77,.5)}
+.btn:active{transform:scale(.97)}
+.rip{position:absolute;border-radius:50%;background:#fff6;transform:scale(0);animation:rp .6s ease-out;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+.ver{display:block;margin-top:12px;color:var(--sb);font-size:12.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.st{background:#00000033;border:1px solid #ffffff14;border-radius:14px;padding:10px 4px;text-align:center}
+.st b{display:block;color:var(--g);font-size:20px}
+.st span{font-size:11px;color:var(--sb)}
+h2{font-size:22px;margin:46px 0 18px;color:var(--g2);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:14px}
+.card{background:var(--cd);border:1px solid #33204F;border-radius:18px;padding:18px;transition:.28s}
+.card:hover{transform:translateY(-5px);border-color:#5C3A8A;box-shadow:0 16px 34px rgba(0,0,0,.4)}
+.card b{display:block;color:var(--g);font-size:15.5px;margin-bottom:6px}
+.card span{color:var(--sb);font-size:13.5px}
+.pk{display:grid;gap:10px}
+.p{display:flex;justify-content:space-between;align-items:center;background:var(--cd);border:1px solid #33204F;border-radius:14px;padding:13px 16px;font-size:14px;transition:.2s}
+.p:hover{border-color:var(--g);transform:translateX(-4px)}
+.p i{color:var(--g);font-style:normal;font-size:12.5px}
 .steps{display:grid;gap:12px}
-.step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid #33204F;border-radius:16px;padding:16px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--cd);border:1px solid #33204F;border-radius:16px;padding:16px}
 .num{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#2A1A00;background:linear-gradient(135deg,#FFE9A8,#FFC94D)}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.phone{border-radius:22px;border:2px solid #3D2263;background:linear-gradient(180deg,#22103A,#150923);padding:10px;aspect-ratio:9/16;display:flex;flex-direction:column;gap:8px}
-.bar{height:9px;border-radius:6px;background:#3A2458}
-.bar.g{background:linear-gradient(90deg,#FFC94D,#B8860B)}
-.row{height:34px;border-radius:10px;background:#2A1745;border:1px solid #3A2458}
+.acc{display:grid;gap:10px}
+.q{background:var(--cd);border:1px solid #33204F;border-radius:14px;overflow:hidden}
+.q>button{width:100%;text-align:right;padding:15px 16px;background:none;border:0;color:var(--tx);font:700 14.5px inherit;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.q>button i{color:var(--g);font-style:normal;transition:.3s}
+.q.on>button i{transform:rotate(45deg)}
+.a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--sb);font-size:13.5px;padding:0 16px}
+.q.on .a{max-height:260px;padding:0 16px 15px}
+.tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.tb{background:#2A1745;border:1px solid var(--bd);color:var(--tx);padding:10px 18px;border-radius:12px;font:600 13px inherit;cursor:pointer;transition:.2s}
+.tb:hover{border-color:var(--g);color:var(--g)}
 .note{margin-top:34px;padding:16px;border-radius:16px;background:#2A1030;border:1px solid #5A2A6A;color:#E8D5FF;font-size:13.5px}
+.up{position:fixed;left:16px;bottom:16px;width:46px;height:46px;border-radius:50%;border:1px solid var(--bd);background:#1E1030dd;color:var(--g);font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:9}
+.up.on{opacity:1;pointer-events:auto}
+.rv{opacity:0;transform:translateY(26px);transition:.6s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
 footer{text-align:center;margin-top:44px;color:#7E6A9A;font-size:12.5px}
-footer b{color:var(--gold)}
-</style>
-</head>
-<body>
+footer b{color:var(--g)}
+.tip{position:fixed;right:50%;bottom:22px;transform:translate(50%,80px);background:#10B981;color:#04241A;padding:11px 20px;border-radius:12px;font:700 13px inherit;transition:.35s;z-index:20}
+.tip.on{transform:translate(50%,0)}
+</style></head><body>
+<div class="glow" id="gl"></div>
 <div class="wrap">
 
-  <div class="hero">
-    <div class="logo">📺</div>
-    <h1>لايف سات</h1>
-    <div class="dev">ESLAM MOSTAFA</div>
-    <p class="tag">تطبيق قنوات عربي بسيط وسريع — ٩٣ قناة في ٦ باقات، مشغّل جوه التطبيق، ونافذة عائمة تكمّل وانت بتعمل حاجة تانية.</p>
-    <div class="vip">مفعّل باقه البريميوم VIP مجانًا لفترة محدودة — بدون إعلانات</div>
-    <br>
-    <a class="btn" href="https://www.mediafire.com/file/n5jacelfcvdk11v/app_%252815%2529.apk/file" target="_blank" rel="noopener">⬇ تحميل التطبيق</a>
-    <span class="ver">الإصدار 15.0 · أندرويد ٨ أو أحدث · ١.١ ميجا</span>
-    <div style="margin-top:10px"><a href="https://github.com/am7866434-rgb/bein-webview/releases/latest/download/app.apk" style="color:#B9A8D0;font-size:12.5px">أو حمّل من المصدر الرسمي (GitHub)</a></div>
-  </div>
-
-  <h2>ليه لايف سات؟</h2>
-  <div class="grid">
-    <div class="card"><b>٦ باقات مرتّبة</b><span>بي إن سبورت · السعودية الرياضية · روتانا · رياضة أخرى · أفلام · مسلسلات</span></div>
-    <div class="card"><b>مشغّل داخلي</b><span>اختيار الجودة (1080 / 720 / 480 / 240) وملء الشاشة</span></div>
-    <div class="card"><b>نافذة عائمة</b><span>تكمّل الفرجة في نافذة صغيرة وانت بتستخدم تليفونك</span></div>
-    <div class="card"><b>أسماء عربية</b><span>كل القنوات وأسماء الباقات بالعربي</span></div>
-    <div class="card"><b>مفضلة وسجل</b><span>نجمة على أي قناة، وقسم «آخر ما شاهدت»</span></div>
-    <div class="card"><b>تحديث تلقائي</b><span>التطبيق بيقولك لو فيه إصدار جديد ويوديك على التحميل</span></div>
-  </div>
-
-  <h2>طريقة التثبيت</h2>
-  <div class="steps">
-    <div class="step"><div class="num">١</div><div>اضغط زر التحميل فوق ونزّل ملف <b>APK</b> على تليفونك.</div></div>
-    <div class="step"><div class="num">٢</div><div>افتح الملف من الإشعارات أو من مجلد <b>Download</b>.</div></div>
-    <div class="step"><div class="num">٣</div><div>لو ظهرت رسالة «التثبيت من مصادر غير معروفة»، اسمح للمتصفح بالتثبيت.</div></div>
-    <div class="step"><div class="num">٤</div><div>افتح التطبيق — القنوات مقسّمة لباقات، دوس على الباقة عشان تفتحها.</div></div>
-  </div>
-
-  <h2>شكل التطبيق</h2>
-  <div class="shots">
-    <div class="phone"><div class="bar g"></div><div class="bar" style="width:60%"></div><div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div></div>
-    <div class="phone"><div class="bar g"></div><div class="bar" style="width:45%"></div><div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div></div>
-    <div class="phone"><div class="bar g"></div><div class="bar" style="width:70%"></div><div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div></div>
-  </div>
-
-  <div class="note">
-    <b>ملحوظة:</b> التطبيق مجاني ولا يطلب تسجيل دخول. القنوات ملك أصحابها، والتطبيق وسيلة عرض فقط. لو قناة مش شغالة، جرّب قناة تانية من نفس الباقة.
-  </div>
-
-  <footer>تطوير <b>ESLAM MOSTAFA</b> · لايف سات</footer>
+<div class="hero">
+  <div class="logo">📺</div>
+  <h1>لايف سات</h1>
+  <div class="dev">ESLAM MOSTAFA</div>
+  <p class="tag">تطبيق قنوات عربي بسيط وسريع — ٩٣ قناة في ٦ باقات، مشغّل جوه التطبيق، ونافذة عائمة تكمّل وانت بتعمل حاجة تانية.</p>
+  <div class="vip">مفعّل باقه البريميوم VIP مجانًا لفترة محدودة — بدون إعلانات</div>
+  <br>
+  <button class="btn" id="dl">⬇ تحميل التطبيق</button>
+  <span class="ver">الإصدار 15.0 · أندرويد ٨ أو أحدث · ١.١ ميجا</span>
+  <div class="stats">
+    <div class="st"><b class="cnt" data-n="93">0</b><span>قناة</span></div>
+    <div class="st"><b class="cnt" data-n="6">0</b><span>باقات</span></div>
+    <div class="st"><b class="cnt" data-n="0">0</b><span>إعلانات</span></div>
+    <div class="st"><b>1.1</b><span>ميجا</span></div>
+  </div>
 </div>
-</body>
-</html>
+
+<h2 class="rv">ليه لايف سات؟</h2>
+<div class="grid rv">
+  <div class="card"><b>٦ باقات مرتّبة</b><span>كل نوع لوحده — رياضة، أفلام، مسلسلات</span></div>
+  <div class="card"><b>مشغّل داخلي</b><span>اختيار الجودة (1080 / 720 / 480 / 240) وملء الشاشة</span></div>
+  <div class="card"><b>نافذة عائمة</b><span>تكمّل الفرجة في نافذة صغيرة وانت بتستخدم تليفونك</span></div>
+  <div class="card"><b>أسماء عربية</b><span>كل القنوات وأسماء الباقات بالعربي</span></div>
+  <div class="card"><b>مفضلة وسجل</b><span>نجمة على أي قناة، وقسم «آخر ما شاهدت»</span></div>
+  <div class="card"><b>تحديث تلقائي</b><span>التطبيق بيقولك لو فيه إصدار جديد ويوديك على التحميل</span></div>
+</div>
+
+<h2 class="rv">الباقات الستة</h2>
+<div class="pk rv">
+  <div class="p"><span>باقة بي إن سبورت</span><i>33 قناة</i></div>
+  <div class="p"><span>باقة السعودية الرياضية</span><i>9 قنوات</i></div>
+  <div class="p"><span>باقة روتانا</span><i>9 قنوات</i></div>
+  <div class="p"><span>باقة رياضية أخرى</span><i>17 قناة</i></div>
+  <div class="p"><span>باقة أفلام</span><i>16 قناة</i></div>
+  <div class="p"><span>باقة مسلسلات</span><i>9 قنوات</i></div>
+</div>
+
+<h2 class="rv">طريقة التثبيت</h2>
+<div class="steps rv">
+  <div class="step"><div class="num">١</div><div>اضغط زر التحميل فوق ونزّل ملف <b>APK</b> على تليفونك.</div></div>
+  <div class="step"><div class="num">٢</div><div>افتح الملف من الإشعارات أو من مجلد <b>Download</b>.</div></div>
+  <div class="step"><div class="num">٣</div><div>لو ظهرت رسالة «التثبيت من مصادر غير معروفة»، اسمح للمتصفح بالتثبيت.</div></div>
+  <div class="step"><div class="num">٤</div><div>افتح التطبيق — القنوات مقسّمة لباقات، دوس على الباقة عشان تفتحها.</div></div>
+</div>
+
+<h2 class="rv">أسئلة شائعة</h2>
+<div class="acc rv">
+  <div class="q"><button>التطبيق محتاج تسجيل دخول؟<i>+</i></button><div class="a">لأ — تفتح وتتفرج على طول، بدون حساب ولا كلمة سر.</div></div>
+  <div class="q"><button>ليه التليفون بيحذّر وقت التثبيت؟<i>+</i></button><div class="a">لأن التطبيق مش من متجر Google Play. ده طبيعي — اسمح بالتثبيت من المتصفح.</div></div>
+  <div class="q"><button>قناة مش شغالة، أعمل إيه؟<i>+</i></button><div class="a">جرّب قناة تانية من نفس الباقة. بعض القنوات بتبقى متوقفة مؤقتًا من المصدر.</div></div>
+  <div class="q"><button>النافذة العائمة مش ظاهرة؟<i>+</i></button><div class="a">محتاجة أندرويد ٨ أو أحدث، ولازم تسمح للتطبيق بالرسم فوق التطبيقات من إعدادات التليفون.</div></div>
+</div>
+
+<div class="tools rv">
+  <button class="tb" id="share">🔗 مشاركة الموقع</button>
+  <button class="tb" id="copy">📋 نسخ اللينك</button>
+</div>
+
+<div class="note rv"><b>ملحوظة:</b> التطبيق مجاني ولا يطلب تسجيل دخول. القنوات ملك أصحابها، والتطبيق وسيلة عرض فقط.</div>
+
+<footer>تطوير <b>ESLAM MOSTAFA</b> · لايف سات</footer>
+</div>
+<button class="up" id="up">▲</button>
+<div class="tip" id="tip">تم النسخ ✅</div>
+<script>
+(function(){
+var K="aHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlL241amFjZWxmY3ZkazExdi9hcHBfJTI1MjgxNSUyNTI5LmFway9maWxl";
+function U(){return decodeURIComponent(escape(atob(K)))}
+document.getElementById('dl').addEventListener('click',function(e){
+  var b=document.createElement('span');b.className='rip';
+  var r=this.getBoundingClientRect(),d=Math.max(r.width,r.height);
+  b.style.width=b.style.height=d+'px';b.style.left=(e.clientX-r.left-d/2)+'px';b.style.top=(e.clientY-r.top-d/2)+'px';
+  this.appendChild(b);setTimeout(function(){b.remove()},600);
+  setTimeout(function(){window.open(U(),'_blank','noopener')},180);
+});
+var t=document.getElementById('tip');
+function tip(m){t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
+document.getElementById('copy').addEventListener('click',function(){
+  var u=location.href;
+  if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){tip('تم نسخ اللينك ✅')})}
+  else{var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();tip('تم نسخ اللينك ✅')}
+});
+document.getElementById('share').addEventListener('click',function(){
+  var d={title:'لايف سات',text:'تطبيق قنوات عربي — ٩٣ قناة في ٦ باقات',url:location.href};
+  if(navigator.share){navigator.share(d).catch(function(){})}else{tip('انسخ اللينك من الزر التاني')}
+});
+var qs=document.querySelectorAll('.q>button');
+for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+  var p=this.parentNode,o=p.classList.contains('on');
+  for(var j=0;j<qs.length;j++)qs[j].parentNode.classList.remove('on');
+  if(!o)p.classList.add('on');
+})}
+var rv=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+  for(var k=0;k<rv.length;k++)io.observe(rv[k]);
+}else{for(var k2=0;k2<rv.length;k2++)rv[k2].classList.add('in')}
+var cn=document.querySelectorAll('.cnt'),done=false;
+function run(){
+  if(done)return;done=true;
+  for(var i=0;i<cn.length;i++){(function(el){var n=+el.dataset.n,c=0,st=Math.max(1,Math.round(n/28));
+    var id=setInterval(function(){c+=st;if(c>=n){c=n;clearInterval(id)}el.textContent=c},34)})(cn[i])}
+}
+setTimeout(run,500);
+var gl=document.getElementById('gl');
+document.addEventListener('mousemove',function(e){gl.style.transform='translate('+(e.clientX-170)+'px,'+(e.clientY-170)+'px)'});
+var up=document.getElementById('up');
+window.addEventListener('scroll',function(){up.classList.toggle('on',window.scrollY>420)});
+up.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+document.addEventListener('contextmenu',function(e){e.preventDefault()});
+document.addEventListener('dragstart',function(e){e.preventDefault()});
+document.addEventListener('keydown',function(e){
+  if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&(e.key==='I'||e.key==='J'||e.key==='C'))||(e.ctrlKey&&e.key==='u')){e.preventDefault()}
+});
+document.addEventListener('selectstart',function(e){if(e.target.tagName!=='INPUT')e.preventDefault()});
+})();
+</script>
+</body></html>
