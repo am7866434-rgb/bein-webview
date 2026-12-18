@@ -7,4 +7,4 @@
 {name: Build, run: "gradle assembleRelease --no-daemon"},
 {name: Rel, run: "cp app/build/outputs/apk/release/app-release.apk app.apk"},
 {uses: softprops/action-gh-release@v2, with: {tag_name: v4.0, files: app.apk}}
-]}}
+]}}}
