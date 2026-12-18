@@ -55,8 +55,8 @@ jobs:
               applicationId "com.svwvdbxyhx.beinweb"
               minSdk 24
               targetSdk 34
-              versionCode 5
-              versionName "1.4"
+              versionCode 6
+              versionName "1.5"
             }
             signingConfigs {
               release {
@@ -126,8 +126,9 @@ jobs:
               t.setTextSize(22);
               t.setPadding(0, 0, 0, 32);
               home.addView(t);
-              add("ON Sport max", "https://www.ontimesports.com/live/max-hd", false);
+              add("beIN Sports", "https://www.beinsports.com/", false);
               add("ON Sport", "https://www.youtube.com/@ONSporteg/live", true);
+              add("إذاعة القرآن الكريم", "https://www.holyquranradio.com/?m=1", false);
               setContentView(home);
             }
             void add(String label, final String u, final boolean external) {
@@ -158,8 +159,8 @@ jobs:
       - name: Build
         run: yes | sdkmanager --licenses > /dev/null 2>&1 || true; gradle assembleRelease --no-daemon
       - name: Release
-        run: cp app/build/outputs/apk/release/app-release.apk channels-1.4.apk
+        run: cp app/build/outputs/apk/release/app-release.apk channels-1.5.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4
-          files: channels-1.4.apk
+          tag_name: v1.5
+          files: channels-1.5.apk
