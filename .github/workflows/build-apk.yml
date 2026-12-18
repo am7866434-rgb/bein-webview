@@ -12,12 +12,18 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y git zip unzip python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
-          pip3 install --user --upgrade buildozer cython virtualenv
+          pip3 install --user "buildozer==1.5.0" "cython==0.29.36" virtualenv
       - name: Unzip project
         run: |
           f=$(ls playlist_manager_kivy_github*.zip | head -1)
           echo "using $f"
           unzip -o "$f"
+      - name: Pin SDK versions
+        run: |
+          cd playlist_manager
+          sed -i '/^android\.api = /d' buildozer.spec
+          sed -i 's/^android\.minapi = .*/android.minapi = 23\nandroid.api = 34\nandroid.build_tools_version = 34.0.0\nandroid.ndk = 25b/' buildozer.spec
+          grep -E "^android\.(api|minapi|build_tools_version|ndk)" buildozer.spec
       - name: Build APK
         run: |
           export PATH=$PATH:$HOME/.local/bin
