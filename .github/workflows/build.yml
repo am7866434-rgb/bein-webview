@@ -55,8 +55,8 @@ jobs:
               applicationId "com.svwvdbxyhx.beinweb"
               minSdk 24
               targetSdk 34
-              versionCode 6
-              versionName "1.5"
+              versionCode 7
+              versionName "1.6"
             }
             signingConfigs {
               release {
@@ -82,7 +82,7 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.INTERNET" />
-            <application android:label="القنوات" android:supportsRtl="true">
+            <application android:label="القنوات" android:supportsRtl="true" android:usesCleartextTraffic="true">
               <activity android:name=".MainActivity" android:exported="true"
                   android:configChanges="orientation|screenSize|keyboardHidden">
                 <intent-filter>
@@ -97,8 +97,6 @@ jobs:
           package com.svwvdbxyhx.beinweb;
           import android.annotation.SuppressLint;
           import android.app.Activity;
-          import android.content.Intent;
-          import android.net.Uri;
           import android.os.Bundle;
           import android.view.View;
           import android.webkit.WebView;
@@ -107,6 +105,7 @@ jobs:
           import android.widget.LinearLayout;
           import android.widget.TextView;
           public class MainActivity extends Activity {
+            static final String UA = "Mozilla/5.0 (Linux; Android 13; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
             WebView w;
             LinearLayout home;
             @SuppressLint("SetJavaScriptEnabled") @Override protected void onCreate(Bundle b) {
@@ -117,6 +116,7 @@ jobs:
               w.getSettings().setUseWideViewPort(true);
               w.getSettings().setLoadWithOverviewMode(true);
               w.getSettings().setMediaPlaybackRequiresUserGesture(false);
+              w.getSettings().setUserAgentString(UA);
               w.setWebViewClient(new WebViewClient());
               home = new LinearLayout(this);
               home.setOrientation(LinearLayout.VERTICAL);
@@ -127,21 +127,26 @@ jobs:
               t.setPadding(0, 0, 0, 32);
               home.addView(t);
               add("beIN Sports", "https://www.beinsports.com/", false);
-              add("ON Sport", "https://www.youtube.com/@ONSporteg/live", true);
+              add("ON Sport", "https://www.youtube.com/embed/live_stream?channel=UCo2TvjBHS1BtyIkeGGTMe6w", true);
               add("إذاعة القرآن الكريم", "https://www.holyquranradio.com/?m=1", false);
               setContentView(home);
             }
-            void add(String label, final String u, final boolean external) {
+            void add(String label, final String u, final boolean player) {
               Button btn = new Button(this);
               btn.setText(label);
               btn.setTextSize(18);
               btn.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
-                  if (external) {
-                    try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); return; } catch (Exception e) { }
-                  }
                   setContentView(w);
-                  w.loadUrl(u);
+                  if (player) {
+                    String html = "<html><body style='margin:0;background:#000'>"
+                        + "<iframe width='100%' height='100%' src='" + u + "&autoplay=1' "
+                        + "frameborder='0' allow='autoplay; encrypted-media' allowfullscreen></iframe>"
+                        + "</body></html>";
+                    w.loadDataWithBaseURL("https://www.youtube.com", html, "text/html", "utf-8", null);
+                  } else {
+                    w.loadUrl(u);
+                  }
                 }
               });
               home.addView(btn, new LinearLayout.LayoutParams(-1, -2));
@@ -159,8 +164,8 @@ jobs:
       - name: Build
         run: yes | sdkmanager --licenses > /dev/null 2>&1 || true; gradle assembleRelease --no-daemon
       - name: Release
-        run: cp app/build/outputs/apk/release/app-release.apk channels-1.5.apk
+        run: cp app/build/outputs/apk/release/app-release.apk channels-1.6.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.5
-          files: channels-1.5.apk
+          tag_name: v1.6
+          files: channels-1.6.apk
