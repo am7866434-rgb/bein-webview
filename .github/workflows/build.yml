@@ -55,8 +55,8 @@ jobs:
               applicationId "com.svwvdbxyhx.beinweb"
               minSdk 24
               targetSdk 34
-              versionCode 7
-              versionName "1.6"
+              versionCode 8
+              versionName "1.7"
             }
             signingConfigs {
               release {
@@ -99,14 +99,17 @@ jobs:
           import android.app.Activity;
           import android.os.Bundle;
           import android.view.View;
+          import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
           import android.widget.Button;
           import android.widget.LinearLayout;
+          import android.widget.ScrollView;
           import android.widget.TextView;
           public class MainActivity extends Activity {
             static final String UA = "Mozilla/5.0 (Linux; Android 13; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
             WebView w;
+            ScrollView sc;
             LinearLayout home;
             @SuppressLint("SetJavaScriptEnabled") @Override protected void onCreate(Bundle b) {
               super.onCreate(b);
@@ -116,6 +119,7 @@ jobs:
               w.getSettings().setUseWideViewPort(true);
               w.getSettings().setLoadWithOverviewMode(true);
               w.getSettings().setMediaPlaybackRequiresUserGesture(false);
+              w.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
               w.getSettings().setUserAgentString(UA);
               w.setWebViewClient(new WebViewClient());
               home = new LinearLayout(this);
@@ -129,7 +133,13 @@ jobs:
               add("beIN Sports", "https://www.beinsports.com/", false);
               add("ON Sport", "https://www.youtube.com/embed/live_stream?channel=UCo2TvjBHS1BtyIkeGGTMe6w", true);
               add("إذاعة القرآن الكريم", "https://www.holyquranradio.com/?m=1", false);
-              setContentView(home);
+              add("Al Ghad News", "https://alghadnews.live", false);
+              add("ON TV News", "https://on.tv24.news/live", false);
+              add("النيل للأخبار", "https://www.nile.tv/live", false);
+              add("CBC News", "https://www.cbcnews.eg/live", false);
+              sc = new ScrollView(this);
+              sc.addView(home);
+              setContentView(sc);
             }
             void add(String label, final String u, final boolean player) {
               Button btn = new Button(this);
@@ -153,7 +163,7 @@ jobs:
             }
             @Override public void onBackPressed() {
               if (w != null && w.getParent() != null) {
-                if (w.canGoBack()) w.goBack(); else setContentView(home);
+                if (w.canGoBack()) w.goBack(); else setContentView(sc);
               } else super.onBackPressed();
             }
             @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); w.saveState(o); }
@@ -164,8 +174,8 @@ jobs:
       - name: Build
         run: yes | sdkmanager --licenses > /dev/null 2>&1 || true; gradle assembleRelease --no-daemon
       - name: Release
-        run: cp app/build/outputs/apk/release/app-release.apk channels-1.6.apk
+        run: cp app/build/outputs/apk/release/app-release.apk channels-1.7.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6
-          files: channels-1.6.apk
+          tag_name: v1.7
+          files: channels-1.7.apk
