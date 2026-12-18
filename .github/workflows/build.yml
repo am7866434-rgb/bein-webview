@@ -126,7 +126,7 @@ jobs:
               t.setTextSize(22);
               t.setPadding(0, 0, 0, 32);
               home.addView(t);
-              add("beIN Sports", "https://www.beinsports.com/", false);
+              add("ON Sport max", "https://www.ontimesports.com/live/max-hd", false);
               add("ON Sport", "https://www.youtube.com/@ONSporteg/live", true);
               setContentView(home);
             }
