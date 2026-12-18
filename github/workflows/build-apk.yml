@@ -1,0 +1,29 @@
+name: Build APK
+on: [push, workflow_dispatch]
+permissions: {contents: write}
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - name: Deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+          pip3 install --user --upgrade buildozer cython virtualenv
+      - name: Unzip project
+        run: |
+          f=$(ls playlist_manager_kivy_github*.zip | head -1)
+          echo "using $f"
+          unzip -o "$f"
+      - name: Build APK
+        run: |
+          export PATH=$PATH:$HOME/.local/bin
+          cd playlist_manager
+          yes | buildozer -v android debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: playlist-manager-apk
+          path: playlist_manager/bin/*.apk
