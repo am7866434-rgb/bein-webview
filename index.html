@@ -1,3 +1,4 @@
+**جهزت النسخة الجديدة** — ١٧.٩ كيلو، لصقة واحدة.
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,6 +9,8 @@
 :root{--g:#FFC94D;--g2:#FFE9A8;--bg:#120820;--cd:#1E1030;--tx:#F5EEFF;--sb:#B9A8D0;--bd:#3D2263}
 body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#0C0518;color:var(--tx);line-height:1.85;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 85% -5%,#4A1F78 0%,transparent 60%),radial-gradient(700px 500px at 5% 100%,#2A0F45 0%,transparent 60%),#0C0518}
+#pb{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,#FFC94D,#F472B6,#22D3EE);z-index:50;box-shadow:0 0 12px #FFC94D}
+#cv{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55}
 .glow{position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1;pointer-events:none;background:radial-gradient(circle,#FFC94D,transparent 70%);transition:transform .35s ease-out}
 .wrap{max-width:960px;margin:0 auto;padding:26px 16px 70px}
 .hero{position:relative;text-align:center;padding:36px 16px 30px;border-radius:28px;background:linear-gradient(165deg,#2E1549,#160A26);border:1px solid var(--bd);box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden}
@@ -18,7 +21,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
 @keyframes float{50%{transform:translateY(-9px)}}
 h1{font-size:36px;letter-spacing:.5px;background:linear-gradient(90deg,var(--g2),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
 .dev{color:var(--g);font-size:13px;letter-spacing:4px;margin-top:2px}
-.tag{color:var(--sb);font-size:15px;margin:12px auto 0;max-width:540px}
+.tag{color:var(--sb);font-size:15px;margin:12px auto 0;max-width:540px;min-height:52px}
 .vip{display:inline-block;margin-top:16px;padding:8px 18px;border-radius:999px;font-size:12.5px;font-weight:700;color:#052E22;background:linear-gradient(90deg,#10B981,#34D399,#FFD24D);background-size:200% 100%;animation:sh 3s linear infinite}
 @keyframes sh{to{background-position:200% 0}}
 .btn{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:18px 46px;border:0;border-radius:18px;font:800 19px/1 inherit;color:#2A1A00;cursor:pointer;background:linear-gradient(135deg,#FFE9A8,#FFC94D);box-shadow:0 16px 38px rgba(255,201,77,.34);transition:.25s;overflow:hidden}
@@ -34,7 +37,7 @@ h1{font-size:36px;letter-spacing:.5px;background:linear-gradient(90deg,var(--g2)
 h2{font-size:22px;margin:46px 0 18px;color:var(--g2);text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:14px}
 .card{background:var(--cd);border:1px solid #33204F;border-radius:18px;padding:18px;transition:.28s}
-.card:hover{transform:translateY(-5px);border-color:#5C3A8A;box-shadow:0 16px 34px rgba(0,0,0,.4)}
+.card:hover{border-color:#5C3A8A;box-shadow:0 16px 34px rgba(0,0,0,.4)}
 .card b{display:block;color:var(--g);font-size:15.5px;margin-bottom:6px}
 .card span{color:var(--sb);font-size:13.5px}
 .pk{display:grid;gap:10px}
@@ -64,7 +67,7 @@ footer b{color:var(--g)}
 .tip{position:fixed;right:50%;bottom:22px;transform:translate(50%,80px);background:#10B981;color:#04241A;padding:11px 20px;border-radius:12px;font:700 13px inherit;transition:.35s;z-index:20}
 .tip.on{transform:translate(50%,0)}
 </style></head><body>
-<div class="glow" id="gl"></div>
+<div id="pb"></div><canvas id="cv"></canvas><div class="glow" id="gl"></div>
 <div class="wrap">
 
 <div class="hero">
@@ -81,6 +84,7 @@ footer b{color:var(--g)}
     <div class="st"><b class="cnt" data-n="6">0</b><span>باقات</span></div>
     <div class="st"><b class="cnt" data-n="0">0</b><span>إعلانات</span></div>
     <div class="st"><b>1.1</b><span>ميجا</span></div>
+    <div class="st" style="grid-column:1/-1"><b id="vis">···</b><span>زائر دخل الموقع</span></div>
   </div>
 </div>
 
@@ -123,6 +127,7 @@ footer b{color:var(--g)}
 <div class="tools rv">
   <button class="tb" id="share">🔗 مشاركة الموقع</button>
   <button class="tb" id="copy">📋 نسخ اللينك</button>
+  <button class="tb" id="inv">📣 نسخ رسالة الدعوة</button>
 </div>
 
 <div class="note rv"><b>ملحوظة:</b> التطبيق مجاني ولا يطلب تسجيل دخول. القنوات ملك أصحابها، والتطبيق وسيلة عرض فقط.</div>
@@ -140,6 +145,11 @@ document.getElementById('dl').addEventListener('click',function(e){
   var r=this.getBoundingClientRect(),d=Math.max(r.width,r.height);
   b.style.width=b.style.height=d+'px';b.style.left=(e.clientX-r.left-d/2)+'px';b.style.top=(e.clientY-r.top-d/2)+'px';
   this.appendChild(b);setTimeout(function(){b.remove()},600);
+  for(var ci=0;ci<26;ci++){var q=document.createElement('i');
+    q.style.cssText='position:fixed;z-index:99;width:8px;height:8px;border-radius:2px;pointer-events:none;left:'+(e.clientX)+'px;top:'+(e.clientY)+'px;background:'+['#FFC94D','#F472B6','#22D3EE','#34D399'][ci%4];
+    document.body.appendChild(q);
+    var an=q.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+(Math.random()*260-130)+'px,'+(Math.random()*-260-60)+'px) rotate('+(Math.random()*540)+'deg)',opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'});
+    an.onfinish=(function(el){return function(){el.remove()}})(q);}
   setTimeout(function(){window.open(U(),'_blank','noopener')},180);
 });
 var t=document.getElementById('tip');
@@ -182,6 +192,45 @@ document.addEventListener('keydown',function(e){
   if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&(e.key==='I'||e.key==='J'||e.key==='C'))||(e.ctrlKey&&e.key==='u')){e.preventDefault()}
 });
 document.addEventListener('selectstart',function(e){if(e.target.tagName!=='INPUT')e.preventDefault()});
+var vs=document.getElementById('vis');
+function show(n){vs.textContent=(n||0).toLocaleString('en-US')}
+function local(){var k='ls_visits',n=(+localStorage.getItem(k)||0)+1;localStorage.setItem(k,n);return n}
+fetch('https://api.counterapi.dev/v1/livesat2026/visits/up',{cache:'no-store'})
+ .then(function(r){return r.json()})
+ .then(function(d){var n=(d&&(d.count||d.value))||0;if(!n)throw 0;show(n)})
+ .catch(function(){show(local())});
+var inv=document.getElementById('inv');
+if(inv)inv.addEventListener('click',function(){
+  var m='جرّب تطبيق لايف سات — ٩٣ قناة عربية في ٦ باقات، بدون إعلانات\n'+location.href;
+  var ta=document.createElement('textarea');ta.value=m;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')}catch(e){}
+  ta.remove();tip('تم نسخ الرسالة ✅');
+});
+var pb=document.getElementById('pb');
+window.addEventListener('scroll',function(){
+  var h=document.body.scrollHeight-innerHeight;
+  pb.style.width=(h>0?(scrollY/h)*100:0)+'%';
+});
+var cards=document.querySelectorAll('.card');
+for(var ci=0;ci<cards.length;ci++){(function(c){
+  c.addEventListener('mousemove',function(e){
+    var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform='perspective(700px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateY(-4px)';
+  });
+  c.addEventListener('mouseleave',function(){c.style.transform=''});
+})(cards[ci])}
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),ps=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}
+rs();addEventListener('resize',rs);
+for(var i=0;i<46;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.5,s:Math.random()*.4+.12,a:Math.random()});
+(function lp(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  for(var i=0;i<ps.length;i++){var p=ps[i];p.y-=p.s;if(p.y<-5){p.y=cv.height+5;p.x=Math.random()*cv.width}
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle='rgba(255,201,77,'+(p.a*.7)+')';cx.fill()}
+  requestAnimationFrame(lp);
+})();
+var tag=document.querySelector('.tag'),txt=tag.textContent,i2=0;tag.textContent='';
+(function tw(){if(i2<=txt.length){tag.textContent=txt.slice(0,i2++);setTimeout(tw,22)}})();
 })();
 </script>
 </body></html>
