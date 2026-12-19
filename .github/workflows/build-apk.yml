@@ -3,32 +3,27 @@ on: [push, workflow_dispatch]
 permissions: {contents: write}
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
+    container:
+      image: kivy/buildozer:latest
+      options: --user root
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: {distribution: temurin, java-version: '17'}
-      - name: Deps
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y git zip unzip python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
-          pip3 install --user "buildozer==1.5.0" "cython==0.29.36" "python-for-android==2024.1.21" virtualenv
       - name: Unzip project
         run: |
           f=$(ls playlist_manager_kivy_github*.zip | head -1)
           echo "using $f"
           unzip -o "$f"
-      - name: Pin SDK versions
+      - name: Pin versions
         run: |
           cd playlist_manager
           sed -i '/^android\.api = /d' buildozer.spec
           sed -i '/^android\.minapi = /d' buildozer.spec
           sed -i '/^requirements = /d' buildozer.spec
-          sed -i 's|^source\.dir = \.|source.dir = .\nandroid.api = 34\nandroid.minapi = 24\nandroid.build_tools_version = 34.0.0\nandroid.ndk = 25b\nrequirements = python3,kivy==2.3.0,pyjnius|' buildozer.spec
-          grep -E "^(requirements|android\.(api|minapi|build_tools_version|ndk))" buildozer.spec
+          sed -i 's|^source\.dir = \.|source.dir = .\nandroid.api = 34\nandroid.minapi = 24\nandroid.build_tools_version = 34.0.0\nrequirements = python3,kivy==2.3.0,pyjnius|' buildozer.spec
+          grep -E "^(requirements|android\.(api|minapi|build_tools_version))" buildozer.spec
       - name: Build APK
         run: |
-          export PATH=$PATH:$HOME/.local/bin
           cd playlist_manager
           yes | buildozer -v android debug
       - uses: actions/upload-artifact@v4
