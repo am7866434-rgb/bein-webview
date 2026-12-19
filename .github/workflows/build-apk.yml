@@ -22,8 +22,10 @@ jobs:
         run: |
           cd playlist_manager
           sed -i '/^android\.api = /d' buildozer.spec
-          sed -i 's/^android\.minapi = .*/android.minapi = 23\nandroid.api = 34\nandroid.build_tools_version = 34.0.0\nandroid.ndk = 25b/' buildozer.spec
-          grep -E "^android\.(api|minapi|build_tools_version|ndk)" buildozer.spec
+          sed -i '/^android\.minapi = /d' buildozer.spec
+          sed -i '/^requirements = /d' buildozer.spec
+          sed -i 's|^source\.dir = \.|source.dir = .\nandroid.api = 34\nandroid.minapi = 24\nandroid.build_tools_version = 34.0.0\nandroid.ndk = 25b\nrequirements = python3,kivy==2.3.0,pyjnius|' buildozer.spec
+          grep -E "^(requirements|android\.(api|minapi|build_tools_version|ndk))" buildozer.spec
       - name: Build APK
         run: |
           export PATH=$PATH:$HOME/.local/bin
