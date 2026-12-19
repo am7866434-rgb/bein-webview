@@ -1,12 +1,43 @@
 (function(){
 var K="aHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlL241amFjZWxmY3ZkazExdi9hcHBfJTI1MjgxNSUyNTI5LmFway9maWxl";
 function U(){return decodeURIComponent(escape(atob(K)))}
+
+var API='https://api.github.com/repos/am7866434-rgb/bein-webview/releases';
+function pick(list){
+  var best=null,bv=-1;
+  for(var i=0;i<list.length;i++){
+    var t=(list[i].tag_name||''),m=t.match(/^v?(\d+(?:\.\d+)?)$/);
+    if(!m)continue;
+    var v=parseFloat(m[1]);
+    if(v>bv){bv=v;best=list[i]}
+  }
+  return best;
+}
+function apkOf(rel){
+  if(!rel||!rel.assets)return null;
+  for(var i=0;i<rel.assets.length;i++){if(/\.apk$/i.test(rel.assets[i].name))return rel.assets[i].browser_download_url}
+  return null;
+}
+function setVer(v){
+  var el=document.getElementById('verline');
+  if(el&&v)el.textContent=el.textContent.replace(/الإصدار [\d.]+/,'الإصدار '+v);
+}
+fetch(API,{cache:'no-store'}).then(function(r){return r.json()}).then(function(list){
+  var rel=pick(list||[]), url=apkOf(rel);
+  if(url){
+    window.__APK=url;
+    setVer((rel.tag_name||'').replace(/^v/,''));
+  }
+}).catch(function(){});
+
 var t=document.getElementById('tip');
 function tip(m){t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
 function conf(e){for(var i=0;i<24;i++){var q=document.createElement('i');q.style.cssText='position:fixed;z-index:99;width:8px;height:8px;border-radius:2px;pointer-events:none;left:'+e.clientX+'px;top:'+e.clientY+'px;background:'+['#FFC94D','#F472B6','#22D3EE','#34D399'][i%4];document.body.appendChild(q);var a=q.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+(Math.random()*260-130)+'px,'+(Math.random()*-260-60)+'px) rotate('+(Math.random()*540)+'deg)',opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'});a.onfinish=(function(x){return function(){x.remove()}})(q)}}
-function go(e){var b=e.currentTarget,r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rip';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},600);conf(e);setTimeout(function(){window.open(U(),'_blank','noopener')},180)}
+var LATEST='https://github.com/am7866434-rgb/bein-webview/releases/latest/download/app.apk';
+function target(){return window.__APK||LATEST}
+function go(e){var b=e.currentTarget,r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rip';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},600);conf(e);setTimeout(function(){window.open(target(),'_blank','noopener')},180)}
 document.getElementById('dl').addEventListener('click',go);
-document.getElementById('dl2').addEventListener('click',function(e){document.getElementById('dl').scrollIntoView({behavior:'smooth'});setTimeout(function(){window.open(U(),'_blank','noopener')},500)});
+document.getElementById('dl2').addEventListener('click',function(e){document.getElementById('dl').scrollIntoView({behavior:'smooth'});setTimeout(function(){window.open(target(),'_blank','noopener')},500)});
 var L=['ماتش بي إن سبورت مباشر','أفلام عربية وأجنبية','مسلسلات ودراما','بجودة تصل لـ1080','ونافذة عائمة تكمّل الفرجة'],li=0,ci=0,el=document.getElementById('twx'),del=false;
 (function ty(){var w=L[li];if(!del){el.textContent=w.slice(0,++ci);if(ci===w.length){del=true;return setTimeout(ty,1500)}}else{el.textContent=w.slice(0,--ci);if(ci===0){del=false;li=(li+1)%L.length}}setTimeout(ty,del?35:70)})();
 var qs=document.querySelectorAll('.q>button');
