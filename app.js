@@ -3,13 +3,21 @@ var K="aHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlL241amFjZWxmY3ZkazExdi9hcHBfJTI1M
 function U(){return decodeURIComponent(escape(atob(K)))}
 
 var API='https://api.github.com/repos/am7866434-rgb/bein-webview/releases';
+function cmpVer(a,b){
+  var x=String(a).split('.'),y=String(b).split('.'),n=Math.max(x.length,y.length);
+  for(var i=0;i<n;i++){
+    var p=i<x.length?(parseInt(x[i].replace(/[^0-9]/g,''),10)||0):0;
+    var q=i<y.length?(parseInt(y[i].replace(/[^0-9]/g,''),10)||0):0;
+    if(p!==q)return p-q;
+  }
+  return 0;
+}
 function pick(list){
-  var best=null,bv=-1;
+  var best=null,bv=null;
   for(var i=0;i<list.length;i++){
-    var t=(list[i].tag_name||''),m=t.match(/^v?(\d+(?:\.\d+)?)$/);
+    var t=(list[i].tag_name||''),m=t.match(/^v?(\d+(?:\.\d+)*)$/);
     if(!m)continue;
-    var v=parseFloat(m[1]);
-    if(v>bv){bv=v;best=list[i]}
+    if(bv===null||cmpVer(m[1],bv)>0){bv=m[1];best=list[i]}
   }
   return best;
 }
