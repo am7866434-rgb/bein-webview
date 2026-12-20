@@ -53,7 +53,7 @@ def pick(d, *names, default=""):
     return default
 
 
-def norm_match(m, fallback_date=""):
+def norm_match(m):
     """يحوّل أي شكل رد إلى صيغة موحّدة."""
     home = m.get("home_team") or m.get("homeTeam") or m.get("home") or {}
     away = m.get("away_team") or m.get("awayTeam") or m.get("away") or {}
@@ -67,8 +67,8 @@ def norm_match(m, fallback_date=""):
         league = pick(lg, "name", "title")
     else:
         country, league = "", str(lg)
-    ts = str(pick(m, "date", "kickoff", "start_time", "utc_date", "datetime", "time"))
-    date = ts[:10] if len(ts) >= 10 and ts[4] == "-" else fallback_date
+    ts = str(pick(m, "date", "kickoff", "start_time", "utc_date", "datetime"))
+    date = ts[:10]
     hhmm = ""
     if "T" in ts:
         hhmm = ts[11:16]
@@ -94,53 +94,25 @@ def pitch(today, horizon, out, seen):
     H = {"X-API-KEY": key, "User-Agent": "LiveSat/1.0"}
     d = today
     got = 0
-    first = True
     while d <= horizon:
-        ds = d.isoformat()
-        r = None
-        for url in (
-            PITCH + "/v1/date/" + ds + "?status=all",
-            PITCH + "/v1/date/" + ds,
-            PITCH + "/v1/matches?date=" + ds,
-        ):
-            try:
-                r = get_json(url, H)
-                break
-            except Exception as e:
-                print("pitch skip", ds, url.split("/v1/")[-1], str(e)[:70])
-                r = None
-        if first and r is not None:
-            print("pitch raw:", json.dumps(r, ensure_ascii=False)[:400])
-            first = False
-        if not r:
-            d += datetime.timedelta(days=1)
-            continue
-        if r.get("error"):
-            print("pitch error", ds, str(r.get("error"))[:150])
-        data = r.get("data")
-        ms = []
-        if isinstance(data, list):
-            ms = data
-        elif isinstance(data, dict):
-            for k in ("matches", "fixtures", "events", "results"):
-                if isinstance(data.get(k), list):
-                    ms = data[k]
-                    break
-            if not ms:
-                for v in data.values():
-                    if isinstance(v, list) and v and isinstance(v[0], dict):
-                        ms = v
-                        break
-        for m in (ms or []):
-            nm = norm_match(m, ds)
-            if not nm["home"] or not nm["date"]:
-                continue
-            k = (nm["date"], nm["home"], nm["away"])
-            if k in seen:
-                continue
-            seen.add(k)
-            out.append(nm)
-            got += 1
+        try:
+            r = get_json(PITCH + "/v1/date/" + d.isoformat(), H)
+            if r.get("error"):
+                print("pitch error", d, str(r.get("error"))[:120])
+            data = r.get("data") or {}
+            ms = data.get("matches") if isinstance(data, dict) else data
+            for m in (ms or []):
+                nm = norm_match(m)
+                if not nm["home"] or not nm["date"]:
+                    continue
+                k = (nm["date"], nm["home"], nm["away"])
+                if k in seen:
+                    continue
+                seen.add(k)
+                out.append(nm)
+                got += 1
+        except Exception as e:
+            print("pitch skip", d, str(e)[:80])
         d += datetime.timedelta(days=1)
     print("pitch matches:", got)
 
