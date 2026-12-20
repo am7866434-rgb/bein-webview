@@ -26,8 +26,10 @@ jobs:
       # The signing key lives only in repository secrets: KEYSTORE_B64 (base64 of release.jks),
       # KEYSTORE_PASSWORD, and optionally KEY_PASSWORD / KEY_ALIAS.
       - name: Keystore
+        id: keystore
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
           if [ -z "${KEYSTORE_B64:-}" ]; then
@@ -36,6 +38,16 @@ jobs:
           fi
           printf '%s' "$KEYSTORE_B64" | tr -cd 'A-Za-z0-9+/=' | base64 -d > release.jks
           test -s release.jks
+          # The alias is read from the keystore itself, so the KEY_ALIAS secret is not needed.
+          alias=$(keytool -list -keystore release.jks -storepass "${KEYSTORE_PASSWORD:-}" 2>/dev/null \
+                  | awk -F, '/PrivateKeyEntry/ {gsub(/^[ \t]+|[ \t]+$/, "", $1); print $1}' | head -1)
+          if [ -z "$alias" ]; then
+            echo "::error::Cannot open the keystore. KEYSTORE_B64 and KEYSTORE_PASSWORD must belong to the same key."
+            keytool -list -keystore release.jks -storepass "${KEYSTORE_PASSWORD:-}" 2>&1 | head -5 || true
+            exit 1
+          fi
+          echo "Detected alias: $(echo "$alias" | sed 's/./& /g')"
+          echo "alias=$alias" >> "$GITHUB_OUTPUT"
 
       - name: P1
         run: |
@@ -94,12 +106,13 @@ jobs:
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_ALIAS: ${{ steps.keystore.outputs.alias }}
         run: |
           if [ -z "${KEYSTORE_PASSWORD:-}" ]; then
             echo "::error::Secret KEYSTORE_PASSWORD is not set."
             exit 1
           fi
+          echo "password length: ${#KEYSTORE_PASSWORD} | alias: $(echo "${KEY_ALIAS:-}" | sed 's/./& /g')"
           ok=0; for i in 1 2 3 4; do gradle assembleRelease --no-daemon -Dorg.gradle.internal.http.connectionTimeout=60000 -Dorg.gradle.internal.http.socketTimeout=60000 && { ok=1; break; }; echo RETRY-$i; sleep 45; done; [ $ok -eq 1 ]
 
       - name: Rel
