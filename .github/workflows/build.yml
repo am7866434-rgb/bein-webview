@@ -92,10 +92,12 @@ jobs:
         run: |
           set -euo pipefail
           base=$(sed -n '1p' VERSION 2>/dev/null | tr -d '[:space:]' || true)
-          base=${base:-18}
+          base=${base:-1}
           base=${base%%.*}
           run=${GITHUB_RUN_NUMBER}
-          name="${base}.${run}"
+          minor=$((run / 10))
+          patch=$((run % 10))
+          name="${base}.${minor}.${patch}"
           code=$((1000 + run))
           sed -i "s/versionName \"[^\"]*\"/versionName \"$name\"/" app/build.gradle
           sed -i "s/versionCode [0-9]*/versionCode $code/" app/build.gradle
