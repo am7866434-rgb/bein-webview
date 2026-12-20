@@ -28,31 +28,28 @@ jobs:
       - name: Keystore
         id: keystore
         env:
-          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
-          if [ -z "${KEYSTORE_B64:-}" ]; then
-            echo "::error::Secret KEYSTORE_B64 is not set. Add it in Settings > Secrets and variables > Actions."
+          if [ ! -f signing.jks.enc ]; then
+            echo "::error::signing.jks.enc is missing from the repository root."
             exit 1
           fi
-          printf '%s' "$KEYSTORE_B64" | tr -cd 'A-Za-z0-9+/=' | base64 -d > release.jks
-          size=$(wc -c < release.jks)
-          echo "decoded keystore: ${size} bytes"
-          if [ "$size" -lt 1000 ]; then
-            echo "::error::KEYSTORE_B64 is only ${size} bytes after decoding. It must be the base64 text of release.jks (~3400 characters), not the password and not a file name."
+          if [ -z "${KEYSTORE_PASSWORD:-}" ]; then
+            echo "::error::Secret KEYSTORE_PASSWORD is not set."
             exit 1
           fi
-          echo "jks bytes: $(wc -c < release.jks) | sha256: $(sha256sum release.jks | cut -c1-16) | password length: ${#KEYSTORE_PASSWORD}"
+          # The signing key is stored in the repo only as an AES-256 encrypted file.
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 \
+            -in signing.jks.enc -out release.jks -pass env:KEYSTORE_PASSWORD
+          echo "decoded keystore: $(wc -c < release.jks) bytes"
           echo "--- keytool ---"
-          keytool -list -keystore release.jks -storepass "${KEYSTORE_PASSWORD:-}" 2>&1 | head -6 || true
+          keytool -list -keystore release.jks -storepass "$KEYSTORE_PASSWORD" 2>&1 | head -6 || true
           echo "--- end keytool ---"
-          # The alias is read from the keystore itself, so the KEY_ALIAS secret is not needed.
-          alias=$(keytool -list -keystore release.jks -storepass "${KEYSTORE_PASSWORD:-}" 2>/dev/null \
+          alias=$(keytool -list -keystore release.jks -storepass "$KEYSTORE_PASSWORD" 2>/dev/null \
                   | awk -F, '/PrivateKeyEntry/ {gsub(/^[ \t]+|[ \t]+$/, "", $1); print $1}' | head -1)
           if [ -z "$alias" ]; then
-            echo "::error::Cannot open the keystore. KEYSTORE_B64 and KEYSTORE_PASSWORD must belong to the same key."
-            keytool -list -keystore release.jks -storepass "${KEYSTORE_PASSWORD:-}" 2>&1 | head -5 || true
+            echo "::error::Cannot open the keystore. KEYSTORE_PASSWORD does not match signing.jks.enc."
             exit 1
           fi
           echo "Detected alias: $(echo "$alias" | sed 's/./& /g')"
