@@ -53,7 +53,7 @@ def pick(d, *names, default=""):
     return default
 
 
-def norm_match(m):
+def norm_match(m, fallback_date=""):
     """يحوّل أي شكل رد إلى صيغة موحّدة."""
     home = m.get("home_team") or m.get("homeTeam") or m.get("home") or {}
     away = m.get("away_team") or m.get("awayTeam") or m.get("away") or {}
@@ -67,8 +67,8 @@ def norm_match(m):
         league = pick(lg, "name", "title")
     else:
         country, league = "", str(lg)
-    ts = str(pick(m, "date", "kickoff", "start_time", "utc_date", "datetime"))
-    date = ts[:10]
+    ts = str(pick(m, "date", "kickoff", "start_time", "utc_date", "datetime", "time"))
+    date = ts[:10] if len(ts) >= 10 and ts[4] == "-" else fallback_date
     hhmm = ""
     if "T" in ts:
         hhmm = ts[11:16]
@@ -132,7 +132,7 @@ def pitch(today, horizon, out, seen):
                         ms = v
                         break
         for m in (ms or []):
-            nm = norm_match(m)
+            nm = norm_match(m, ds)
             if not nm["home"] or not nm["date"]:
                 continue
             k = (nm["date"], nm["home"], nm["away"])
