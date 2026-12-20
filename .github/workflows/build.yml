@@ -37,7 +37,12 @@ jobs:
             exit 1
           fi
           printf '%s' "$KEYSTORE_B64" | tr -cd 'A-Za-z0-9+/=' | base64 -d > release.jks
-          test -s release.jks
+          size=$(wc -c < release.jks)
+          echo "decoded keystore: ${size} bytes"
+          if [ "$size" -lt 1000 ]; then
+            echo "::error::KEYSTORE_B64 is only ${size} bytes after decoding. It must be the base64 text of release.jks (~3400 characters), not the password and not a file name."
+            exit 1
+          fi
           echo "jks bytes: $(wc -c < release.jks) | sha256: $(sha256sum release.jks | cut -c1-16) | password length: ${#KEYSTORE_PASSWORD}"
           echo "--- keytool ---"
           keytool -list -keystore release.jks -storepass "${KEYSTORE_PASSWORD:-}" 2>&1 | head -6 || true
