@@ -38,6 +38,10 @@ jobs:
           fi
           printf '%s' "$KEYSTORE_B64" | tr -cd 'A-Za-z0-9+/=' | base64 -d > release.jks
           test -s release.jks
+          echo "jks bytes: $(wc -c < release.jks) | sha256: $(sha256sum release.jks | cut -c1-16) | password length: ${#KEYSTORE_PASSWORD}"
+          echo "--- keytool ---"
+          keytool -list -keystore release.jks -storepass "${KEYSTORE_PASSWORD:-}" 2>&1 | head -6 || true
+          echo "--- end keytool ---"
           # The alias is read from the keystore itself, so the KEY_ALIAS secret is not needed.
           alias=$(keytool -list -keystore release.jks -storepass "${KEYSTORE_PASSWORD:-}" 2>/dev/null \
                   | awk -F, '/PrivateKeyEntry/ {gsub(/^[ \t]+|[ \t]+$/, "", $1); print $1}' | head -1)
