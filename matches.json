@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:44:49Z",
+ "updated": "2026-12-20T22:40:33Z",
  "count": 348,
  "arab": 20,
  "matches": [
@@ -1001,8 +1001,8 @@
    "league": "Serie A",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-2",
+   "status": "finished"
   },
   {
    "date": "2026-12-20",
@@ -1012,8 +1012,8 @@
    "league": "LaLiga2",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-20",
@@ -1023,8 +1023,8 @@
    "league": "LaLiga",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-3",
+   "status": "finished"
   },
   {
    "date": "2026-12-20",
@@ -1034,8 +1034,8 @@
    "league": "Liga Portugal",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-1",
+   "status": "finished"
   },
   {
    "date": "2026-12-21",
