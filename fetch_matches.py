@@ -4,7 +4,7 @@
   ١) الدوريات الأوروبية  — openfootball (مجاني، بدون مفتاح)
   ٢) الدوريات العربية    — API-Football (مفتاح مجاني عبر APIFOOTBALL_KEY)
 """
-import json, os, urllib.request, urllib.parse, datetime
+import json, os, time, urllib.request, urllib.error, urllib.parse, datetime
 
 OPEN_BASE = "https://raw.githubusercontent.com/openfootball/football.json/master/"
 LEAGUES = [
@@ -33,10 +33,31 @@ ARAB_COUNTRIES = [
 API = "https://v3.football.api-sports.io"
 
 
-def http_json(url, headers=None, timeout=25):
-    req = urllib.request.Request(url, headers=headers or {"User-Agent": "LiveSat/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8"))
+_last = [0.0]
+
+
+def _rate(min_gap=6.5):
+    """API-Football المجاني: 10 طلبات/دقيقة — ننتظر بين الطلبات."""
+    gap = time.time() - _last[0]
+    if gap < min_gap:
+        time.sleep(min_gap - gap)
+    _last[0] = time.time()
+
+
+def http_json(url, headers=None, timeout=25, retries=3, gap=6.5):
+    for attempt in range(retries):
+        if headers and "x-apisports-key" in headers:
+            _rate(gap)
+        try:
+            req = urllib.request.Request(url, headers=headers or {"User-Agent": "LiveSat/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < retries - 1:
+                time.sleep(12 * (attempt + 1))
+                continue
+            raise
+    return {}
 
 
 def europe(today, horizon, out, seen):
@@ -78,7 +99,7 @@ def arab(today, horizon, out, seen):
         try:
             lg = http_json(API + "/leagues?country=" + urllib.parse.quote(country), H)
             ids = []
-            for item in (lg.get("response") or [])[:3]:
+            for item in (lg.get("response") or [])[:1]:
                 lid = item.get("league", {}).get("id")
                 name = item.get("league", {}).get("name", "")
                 if lid:
