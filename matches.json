@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T20:56:08Z",
+ "updated": "2026-12-20T21:44:49Z",
  "count": 348,
  "arab": 20,
  "matches": [
@@ -523,12 +523,12 @@
   {
    "date": "2026-12-20",
    "time": "14:00",
-   "home": "Sunderland",
-   "away": "Crystal Palace",
+   "home": "Brighton & Hove Albion",
+   "away": "Ipswich Town",
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "2-2",
+   "score": "4-0",
    "status": "finished"
   },
   {
@@ -545,12 +545,12 @@
   {
    "date": "2026-12-20",
    "time": "14:00",
-   "home": "Brighton & Hove Albion",
-   "away": "Ipswich Town",
+   "home": "Sunderland",
+   "away": "Crystal Palace",
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "4-0",
+   "score": "2-2",
    "status": "finished"
   },
   {
@@ -699,17 +699,6 @@
   {
    "date": "2026-12-20",
    "time": "15:30",
-   "home": "Panathinaikos",
-   "away": "Iraklis",
-   "league": "Super League 1",
-   "country": "",
-   "round": "",
-   "score": "3-1",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "15:30",
    "home": "Nacional",
    "away": "Moreirense",
    "league": "Liga Portugal",
@@ -732,23 +721,34 @@
   {
    "date": "2026-12-20",
    "time": "15:30",
-   "home": "Verl",
-   "away": "Havelse",
-   "league": "3. Liga",
-   "country": "",
-   "round": "",
-   "score": "4-3",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "15:30",
    "home": "Servette",
    "away": "Young Boys",
    "league": "Super League",
    "country": "",
    "round": "",
    "score": "1-2",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "15:30",
+   "home": "Panathinaikos",
+   "away": "Iraklis",
+   "league": "Super League 1",
+   "country": "",
+   "round": "",
+   "score": "3-1",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "15:30",
+   "home": "Verl",
+   "away": "Havelse",
+   "league": "3. Liga",
+   "country": "",
+   "round": "",
+   "score": "4-3",
    "status": "finished"
   },
   {
@@ -798,23 +798,23 @@
   {
    "date": "2026-12-20",
    "time": "16:30",
-   "home": "Union Berlin",
-   "away": "Hoffenheim",
-   "league": "Bundesliga",
-   "country": "",
-   "round": "",
-   "score": "1-5",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "16:30",
    "home": "Arsenal",
    "away": "Manchester United",
    "league": "Premier League",
    "country": "",
    "round": "",
    "score": "3-2",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "16:30",
+   "home": "Union Berlin",
+   "away": "Hoffenheim",
+   "league": "Bundesliga",
+   "country": "",
+   "round": "",
+   "score": "1-5",
    "status": "finished"
   },
   {
@@ -842,12 +842,12 @@
   {
    "date": "2026-12-20",
    "time": "17:30",
-   "home": "Deportivo Alavés",
-   "away": "Elche",
-   "league": "LaLiga",
+   "home": "Sporting Gijón",
+   "away": "Leganés",
+   "league": "LaLiga2",
    "country": "",
    "round": "",
-   "score": "2-0",
+   "score": "3-0",
    "status": "finished"
   },
   {
@@ -864,34 +864,23 @@
   {
    "date": "2026-12-20",
    "time": "17:30",
-   "home": "Getafe",
-   "away": "Levante",
-   "league": "LaLiga",
-   "country": "",
-   "round": "",
-   "score": "1-0",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "17:30",
-   "home": "Sporting Gijón",
-   "away": "Leganés",
-   "league": "LaLiga2",
-   "country": "",
-   "round": "",
-   "score": "3-0",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "17:30",
    "home": "Union St.Gilloise",
    "away": "Club Brugge",
    "league": "First Division A",
    "country": "",
    "round": "",
    "score": "2-2",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "17:30",
+   "home": "Deportivo Alavés",
+   "away": "Elche",
+   "league": "LaLiga",
+   "country": "",
+   "round": "",
+   "score": "2-0",
    "status": "finished"
   },
   {
@@ -907,13 +896,13 @@
   },
   {
    "date": "2026-12-20",
-   "time": "18:00",
-   "home": "Dinamo Bucureşti",
-   "away": "Rapid Bucureşti",
-   "league": "Liga I",
+   "time": "17:30",
+   "home": "Getafe",
+   "away": "Levante",
+   "league": "LaLiga",
    "country": "",
    "round": "",
-   "score": "1-2",
+   "score": "1-0",
    "status": "finished"
   },
   {
@@ -925,6 +914,17 @@
    "country": "",
    "round": "",
    "score": "1-1",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "18:00",
+   "home": "Dinamo Bucureşti",
+   "away": "Rapid Bucureşti",
+   "league": "Liga I",
+   "country": "",
+   "round": "",
+   "score": "1-2",
    "status": "finished"
   },
   {
@@ -990,8 +990,8 @@
    "league": "Eredivisie",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-20",
