@@ -93,6 +93,17 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--sub);font-siz
 .hide{display:none!important}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card);border:1px solid var(--line);backdrop-filter:blur(18px);padding:12px 20px;border-radius:14px;font-size:13.5px;opacity:0;pointer-events:none;transition:.3s;z-index:200}
 #toast.on{opacity:1;transform:translateX(-50%)}
+
+.drawer{position:fixed;inset:0;z-index:120;background:rgba(3,6,12,.6);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:.25s}
+.drawer.on{opacity:1;pointer-events:auto}
+.drawer-in{position:absolute;inset-inline-start:0;top:0;bottom:0;width:min(84vw,330px);background:color-mix(in srgb,var(--bg) 92%,transparent);border-inline-end:1px solid var(--line);padding:18px;transform:translateX(-102%);transition:.28s;display:flex;flex-direction:column;gap:6px}
+html[dir="rtl"] .drawer-in{inset-inline-start:auto;inset-inline-end:0;transform:translateX(102%);border-inline-end:none;border-inline-start:1px solid var(--line)}
+.drawer.on .drawer-in{transform:translateX(0)}
+.drawer-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.drawer-in a{padding:14px 14px;border-radius:14px;color:var(--txt);text-decoration:none;font-size:15px;font-weight:700;border:1px solid transparent}
+.drawer-in a:hover,.drawer-in a.on{background:var(--card);border-color:var(--line)}
+@media(max-width:860px){nav{display:none}}
+@media(min-width:861px){#menuBtn{display:none}}
 </style>
 </head>
 <body>
@@ -104,21 +115,31 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--sub);font-siz
     <nav id="nav">
       <a href="#home" data-v="home">🏠 الرئيسية</a>
       <a href="#live" data-v="live">📺 القنوات</a>
-      <a href="#sports" data-v="sports">⚽ المباريات</a>
-      <a href="#movies" data-v="movies">🎬 الأفلام</a>
-      <a href="#series" data-v="series">📺 المسلسلات</a>
       <a href="#updates" data-v="updates">🔔 التحديثات</a>
       <a href="#status" data-v="status">🩺 الحالة</a>
       <a href="#support" data-v="support">🛠️ المساعدة</a>
       <a href="#dev" data-v="dev">👨‍💻 المطور</a>
     </nav>
     <div class="tools">
+      <button class="tbtn" id="menuBtn" title="القائمة">☰</button>
       <button class="tbtn" id="theme" title="الوضع">🌙</button>
       <button class="tbtn" id="lang" title="Language">EN</button>
     </div>
   </div>
 </header>
 
+
+<div id="drawer" class="drawer">
+  <div class="drawer-in">
+    <div class="drawer-h"><div class="brand"><div class="logo">▶</div> LIVE SAT</div><button class="tbtn" id="closeDrawer">✕</button></div>
+    <a href="#home" data-v="home">🏠 الرئيسية</a>
+    <a href="#live" data-v="live">📺 القنوات</a>
+    <a href="#updates" data-v="updates">🔔 التحديثات</a>
+    <a href="#status" data-v="status">🩺 الحالة</a>
+    <a href="#support" data-v="support">🛠️ المساعدة</a>
+    <a href="#dev" data-v="dev">👨‍💻 المطور</a>
+  </div>
+</div>
 <main class="wrap">
 
   <!-- HOME -->
@@ -152,43 +173,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--sub);font-siz
     <h2>الأقسام</h2>
     <div class="grid g3" id="liveSecs"></div>
     <div class="msg">المشاهدة الفعلية داخل التطبيق — الموقع يعرض البيانات فقط.</div>
-  </section>
-
-  <!-- SPORTS -->
-  <section class="view" id="v-sports">
-    <h1>⚽ مركز المباريات</h1>
-    <p class="sub">مواعيد ونتائج وترتيب — تُحدَّث من ملف بيانات يمكنك تعديله من لوحة المطور.</p>
-    <div class="chips" id="sportTabs">
-      <div class="chip on" data-d="today">مباريات اليوم</div>
-      <div class="chip" data-d="tomorrow">مباريات الغد</div>
-      <div class="chip" data-d="results">النتائج</div>
-      <div class="chip" data-d="table">الترتيب</div>
-    </div>
-    <div id="sportBox"></div>
-    <div class="msg warn">لا توجد بيانات مباريات مضافة بعد. أضِفها من لوحة المطور (؟owner=1) — لن نعرض مواعيد غير مؤكدة.</div>
-  </section>
-
-  <!-- MOVIES -->
-  <section class="view" id="v-movies">
-    <h1>🎬 مكتبة الأفلام</h1>
-    <p class="sub">أفلام مرتبة حسب النوع والسنة — بمصادر يملك مالكها حق عرضها.</p>
-    <div style="max-width:520px"><input id="mvq" placeholder="ابحث في الأفلام…"></div>
-    <div class="chips" id="mvChips">
-      <div class="chip on" data-g="all">الكل</div>
-      <div class="chip" data-g="مصري">مصري</div>
-      <div class="chip" data-g="عربي">عربي</div>
-      <div class="chip" data-g="أجنبي">أجنبي</div>
-    </div>
-    <div class="grid g4" id="mvList"></div>
-    <div class="msg">المكتبة تبدأ فارغة تقريبًا — أضِف أفلامًا تملك حق عرضها (أرشيف عام أو مرخّصة) من لوحة المطور.</div>
-  </section>
-
-  <!-- SERIES -->
-  <section class="view" id="v-series">
-    <h1>📺 المسلسلات</h1>
-    <p class="sub">مسلسلات مرتبة حسب السنة والتصنيف.</p>
-    <div class="grid g4" id="srList"></div>
-    <div class="msg">أضِف المسلسلات من لوحة المطور بنفس طريقة الأفلام.</div>
   </section>
 
   <!-- UPDATES -->
@@ -251,22 +235,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--sub);font-siz
   <section class="view" id="v-admin">
     <h1>🔐 لوحة المطور</h1>
     <p class="sub">تعديل محتوى الموقع بدون لمس الكود — يُحفظ محليًا، ويمكن تصديره كـJSON.</p>
-    <div class="grid g2">
-      <div class="card"><h3>الأفلام</h3>
-        <label>الاسم</label><input id="a-t">
-        <label>السنة</label><input id="a-y" type="number" placeholder="2026">
-        <label>التصنيف</label><select id="a-g"><option>مصري</option><option>عربي</option><option>أجنبي</option></select>
-        <label>الوصف</label><input id="a-d">
-        <button class="btn b-main" id="a-add" style="margin-top:12px">➕ إضافة فيلم</button>
-      </div>
-      <div class="card"><h3>المباريات</h3>
-        <label>الفريقان</label><input id="m-t" placeholder="الأهلي × الزمالك">
-        <label>اليوم</label><select id="m-d"><option value="today">اليوم</option><option value="tomorrow">الغد</option></select>
-        <label>الوقت</label><input id="m-time" placeholder="20:00">
-        <label>البطولة</label><input id="m-l" placeholder="الدوري المصري">
-        <button class="btn b-main" id="m-add" style="margin-top:12px">➕ إضافة مباراة</button>
-      </div>
-    </div>
     <div class="card" style="margin-top:14px">
       <h3>تصدير / استيراد</h3>
       <p class="sub">انسخ المحتوى والصقه في data.json في المستودع ليظهر لكل الزوار.</p>
@@ -319,7 +287,7 @@ function renderInfo(){
   if($("#uu"))$("#uu").textContent=i.updated||"—";
   ["#dlbtn","#udl"].forEach(function(s){if($(s))$(s).href=dl});
   if($("#qr"))$("#qr").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(dl);
-  var k=[["📺",i.channels||"—","قناة مباشرة"],["🎬",(state.data.movies||[]).length,"فيلم في المكتبة"],["📺",(state.data.series||[]).length,"مسلسل"],["🔄",(state.data.changelog||[]).length,"إصدار مُسجّل"]];
+  var k=[["📺",i.channels||"—","قناة مباشرة"],["🗂️",i.sections||"—","قسم منظّم"],["📦","6","باقة"],["🔄",(state.data.changelog||[]).length,"إصدار مُسجّل"]];
   $("#kpis").innerHTML=k.map(function(x){return '<div class="card kpi"><div class="v">'+x[1]+'</div><div class="k">'+x[2]+'</div></div>'}).join("");
   var secs=[["⚽ رياضة"],["🎬 أفلام"],["📺 دراما"],["🧒 أطفال"],["📰 أخبار"],["🕌 دين"],["🎵 موسيقى"],["🌍 عامة"]];
   $("#liveKpi").innerHTML=[["📺",i.channels||"—","قناة"],["🗂️",i.sections||"—","قسم"],["📦","6","باقة"],["👁",visits(),"زائر"]].map(function(x){return '<div class="card kpi"><div class="v">'+x[1]+'</div><div class="k">'+x[2]+'</div></div>'}).join("");
@@ -337,6 +305,7 @@ function renderChangelog(){
 }
 
 function renderMovies(){
+  if(!document.getElementById("mvList"))return;
   var q=($("#mvq")&&$("#mvq").value||"").toLowerCase();
   var list=(state.data.movies||[]).filter(function(m){
     if(state.movieFilter!=="all"&&m.g!==state.movieFilter)return false;
@@ -351,6 +320,7 @@ function renderMovies(){
 }
 
 function renderSports(){
+  if(!document.getElementById("sportBox"))return;
   var ms=(state.data.matches||[]).filter(function(m){return (m.d||"today")===state.sportTab});
   var box=$("#sportBox");
   if(state.sportTab==="table"||state.sportTab==="results"){box.innerHTML='<div class="card"><p>لا توجد بيانات بعد — أضِفها من لوحة المطور.</p></div>';return}
@@ -394,7 +364,7 @@ function checkStatus(){
 function go(v){
   $$(".view").forEach(function(s){s.classList.remove("on")});
   var el=$("#v-"+v); if(el)el.classList.add("on");
-  $$("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-v")===v)});
+  $$("nav a,#drawer a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-v")===v)});
   window.scrollTo({top:0,behavior:"smooth"});
   if(v==="status")checkStatus();
   if(v==="admin")fillAdmin();
@@ -408,6 +378,12 @@ function saveData(){LS.set("ls_data",state.data);renderInfo();renderChangelog();
 /* ---------- events ---------- */
 document.addEventListener("DOMContentLoaded",function(){
   if(isOwner()){LS.set("ls_owner",true);var n=$("#nav");var a=document.createElement("a");a.href="#admin";a.setAttribute("data-v","admin");a.textContent="🔐 اللوحة";n.appendChild(a)}
+  function drawerEl(){return document.getElementById("drawer")}
+  if($("#menuBtn"))$("#menuBtn").addEventListener("click",function(){drawerEl().classList.add("on")});
+  if($("#closeDrawer"))$("#closeDrawer").addEventListener("click",function(){drawerEl().classList.remove("on")});
+  if(drawerEl())drawerEl().addEventListener("click",function(e){if(e.target===this)this.classList.remove("on")});
+  $$("#drawer a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();drawerEl().classList.remove("on");location.hash=this.getAttribute("href").slice(1)})});
+
   $$("nav a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();location.hash=a.getAttribute("href").slice(1)})});
   window.addEventListener("hashchange",function(){go(location.hash.slice(1)||"home")});
 
@@ -426,7 +402,7 @@ document.addEventListener("DOMContentLoaded",function(){
     toast(ar?"English mode — content stays Arabic":"تم الرجوع للعربية");
   });
 
-  $("#mvq").addEventListener("input",renderMovies);
+  if($("#mvq"))$("#mvq").addEventListener("input",renderMovies);
   $$("#mvChips .chip").forEach(function(c){c.addEventListener("click",function(){
     $$("#mvChips .chip").forEach(function(x){x.classList.remove("on")});c.classList.add("on");
     state.movieFilter=c.getAttribute("data-g");renderMovies();
@@ -447,18 +423,6 @@ document.addEventListener("DOMContentLoaded",function(){
   var faq=[["هل التطبيق مجاني؟","التطبيق مجاني ويحتوي على قسم VIP اختياري."],["لماذا لا تُثبّت النسخة الجديدة؟","امسح النسخة القديمة أولًا — مفتاح التوقيع تغيّر."],["هل يعمل بدون إنترنت؟","المساعد الذكي يحتاج إنترنت، لكن القنوات تعمل حسب مصدرها."],["كيف أضيف محتوى للموقع؟","من لوحة المطور (?owner=1) ثم تصدير JSON إلى data.json."]];
   $("#faq").innerHTML=faq.map(function(f){return '<div class="card"><h3>'+f[0]+'</h3><p>'+f[1]+'</p></div>'}).join("");
 
-  if($("#a-add"))$("#a-add").addEventListener("click",function(){
-    var t=$("#a-t").value.trim(); if(!t){toast("اكتب اسم الفيلم");return}
-    state.data.movies=state.data.movies||[];
-    state.data.movies.unshift({t:t,y:$("#a-y").value||"",g:$("#a-g").value,d:$("#a-d").value||""});
-    $("#a-t").value="";$("#a-d").value="";saveData();fillAdmin();
-  });
-  if($("#m-add"))$("#m-add").addEventListener("click",function(){
-    var t=$("#m-t").value.trim(); if(!t){toast("اكتب اسم المباراة");return}
-    state.data.matches=state.data.matches||[];
-    state.data.matches.push({t:t,d:$("#m-d").value,time:$("#m-time").value,l:$("#m-l").value});
-    $("#m-t").value="";saveData();fillAdmin();
-  });
   if($("#a-copy"))$("#a-copy").addEventListener("click",function(){
     var ta=$("#a-json");ta.select();document.execCommand("copy");toast("تم النسخ — الصقه في data.json");
   });
