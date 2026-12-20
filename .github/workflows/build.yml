@@ -86,21 +86,22 @@ jobs:
       - name: Unpack
         run: tr -cd 'A-Za-z0-9+/=' < p.b64 | base64 -d | tar xzf -
 
-      # Version comes from the VERSION file in the repo root (line 1 = versionName,
-      # line 2 = versionCode). Bump that file and the release tag follows automatically.
+      # The version bumps itself on every run: versionName = <base>.<run_number>,
+      # versionCode = 1000 + run_number. Edit VERSION only to change the base (18 -> 19).
       - name: Version
         id: ver
         run: |
           set -euo pipefail
-          name=$(sed -n '1p' VERSION | tr -d '[:space:]')
-          code=$(sed -n '2p' VERSION | tr -d '[:space:]')
-          if [ -z "$name" ] || [ -z "$code" ]; then
-            echo "::error::VERSION must contain versionName on line 1 and versionCode on line 2."
-            exit 1
-          fi
+          base=$(sed -n '1p' VERSION 2>/dev/null | tr -d '[:space:]' || true)
+          base=${base:-18}
+          base=${base%%.*}
+          run=${GITHUB_RUN_NUMBER}
+          name="${base}.${run}"
+          code=$((1000 + run))
           sed -i "s/versionName \"[^\"]*\"/versionName \"$name\"/" app/build.gradle
           sed -i "s/versionCode [0-9]*/versionCode $code/" app/build.gradle
           echo "tag=v$name" >> "$GITHUB_OUTPUT"
+          echo "version: $name (code $code)"
           grep -n 'versionCode\|versionName' app/build.gradle
 
       - name: Ch
