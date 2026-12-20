@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: matches-sync
+  cancel-in-progress: true
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -15,6 +18,7 @@ jobs:
           python-version: "3.12"
       - name: Fetch matches
         env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
           APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
         run: python3 fetch_matches.py
       - name: Commit
