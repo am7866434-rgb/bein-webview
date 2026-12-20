@@ -1,14 +1,51 @@
-var C="livesat-v1";
-self.addEventListener("install",function(e){
-  e.waitUntil(caches.open(C).then(function(c){return c.addAll(["./","./index.html","./app-info.json","./data.json"])}).catch(function(){}));
+// LIVE SAT OS — service worker (network-first للصفحات والبيانات)
+var C = "livesat-v3";
+
+self.addEventListener("install", function (e) {
   self.skipWaiting();
 });
-self.addEventListener("activate",function(e){self.clients.claim()});
-self.addEventListener("fetch",function(e){
-  if(e.request.method!=="GET")return;
-  e.respondWith(caches.match(e.request).then(function(r){
-    return r||fetch(e.request).then(function(res){
-      var cl=res.clone();caches.open(C).then(function(c){c.put(e.request,cl)});return res;
-    }).catch(function(){return r});
-  }));
+
+self.addEventListener("activate", function (e) {
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (k) {
+        if (k !== C) return caches.delete(k);
+      }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener("fetch", function (e) {
+  var req = e.request;
+  if (req.method !== "GET") return;
+
+  var url = new URL(req.url);
+  var isPage = req.mode === "navigate" ||
+               /\.(html|json|webmanifest)$/i.test(url.pathname) ||
+               url.pathname.endsWith("/");
+
+  if (isPage) {
+    // شبكة أولًا — لو فشلت نرجع للكاش
+    e.respondWith(
+      fetch(req).then(function (res) {
+        var cl = res.clone();
+        caches.open(C).then(function (c) { c.put(req, cl); });
+        return res;
+      }).catch(function () {
+        return caches.match(req).then(function (r) { return r || caches.match("./index.html"); });
+      })
+    );
+    return;
+  }
+
+  // ملفات ثابتة — كاش أولًا
+  e.respondWith(
+    caches.match(req).then(function (r) {
+      return r || fetch(req).then(function (res) {
+        var cl = res.clone();
+        caches.open(C).then(function (c) { c.put(req, cl); });
+        return res;
+      });
+    })
+  );
 });

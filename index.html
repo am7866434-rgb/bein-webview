@@ -248,6 +248,7 @@ html[dir="rtl"] .drawer-in{inset-inline-start:auto;inset-inline-end:0;transform:
 
 <footer><div class="wrap">LIVE SAT OS © 2026 · محتوى القنوات مملوك لأصحابها · <span id="fv">—</span></div></footer>
 <div id="toast"></div>
+<button id="hardRefresh" title="تحديث قسري" style="position:fixed;bottom:18px;right:18px;z-index:150;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:19px;cursor:pointer">↻</button>
 
 <script>
 (function(){
@@ -433,7 +434,20 @@ document.addEventListener("DOMContentLoaded",function(){
     go(location.hash.slice(1)||"home");
   });
 
-  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+  if($("#hardRefresh"))$("#hardRefresh").addEventListener("click",function(){
+    if("caches" in window){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})})}
+    navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).then(function(){location.reload(true)});
+  });
+
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(reg){
+      reg.update();
+      reg.addEventListener("updatefound",function(){});
+    }).catch(function(){});
+    navigator.serviceWorker.getRegistrations().then(function(rs){
+      rs.forEach(function(r){ r.update(); });
+    }).catch(function(){});
+  }
 });
 })();
 </script>
