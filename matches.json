@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T19:20:28Z",
+ "updated": "2026-12-20T20:00:19Z",
  "count": 348,
  "arab": 20,
  "matches": [
@@ -248,23 +248,23 @@
   {
    "date": "2026-12-20",
    "time": "10:30",
-   "home": "Gençlerbirliği",
-   "away": "Çorum FK",
-   "league": "Super Lig",
-   "country": "",
-   "round": "",
-   "score": "2-1",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "10:30",
    "home": "İstanbulspor",
    "away": "Sivasspor",
    "league": "1. Lig",
    "country": "",
    "round": "",
    "score": "3-0",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "10:30",
+   "home": "Gençlerbirliği",
+   "away": "Çorum FK",
+   "league": "Super Lig",
+   "country": "",
+   "round": "",
+   "score": "2-1",
    "status": "finished"
   },
   {
@@ -347,23 +347,12 @@
   {
    "date": "2026-12-20",
    "time": "12:30",
-   "home": "Hannover 96",
-   "away": "Kaiserslautern",
-   "league": "2. Bundesliga",
+   "home": "Stuttgart II",
+   "away": "Saarbrücken",
+   "league": "3. Liga",
    "country": "",
    "round": "",
-   "score": "3-1",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "12:30",
-   "home": "Darmstadt",
-   "away": "Greuther Fürth",
-   "league": "2. Bundesliga",
-   "country": "",
-   "round": "",
-   "score": "2-0",
+   "score": "0-2",
    "status": "finished"
   },
   {
@@ -380,31 +369,31 @@
   {
    "date": "2026-12-20",
    "time": "12:30",
-   "home": "FC Heidenheim",
-   "away": "Eintracht Braunschweig",
+   "home": "Darmstadt",
+   "away": "Greuther Fürth",
    "league": "2. Bundesliga",
    "country": "",
    "round": "",
-   "score": "3-2",
+   "score": "2-0",
    "status": "finished"
   },
   {
    "date": "2026-12-20",
    "time": "12:30",
-   "home": "Stuttgart II",
-   "away": "Saarbrücken",
-   "league": "3. Liga",
+   "home": "Hannover 96",
+   "away": "Kaiserslautern",
+   "league": "2. Bundesliga",
    "country": "",
    "round": "",
-   "score": "0-2",
+   "score": "3-1",
    "status": "finished"
   },
   {
    "date": "2026-12-20",
-   "time": "13:00",
-   "home": "Rayo Vallecano",
-   "away": "Málaga",
-   "league": "LaLiga",
+   "time": "12:30",
+   "home": "FC Heidenheim",
+   "away": "Eintracht Braunschweig",
+   "league": "2. Bundesliga",
    "country": "",
    "round": "",
    "score": "3-2",
@@ -435,17 +424,6 @@
   {
    "date": "2026-12-20",
    "time": "13:00",
-   "home": "Iğdır",
-   "away": "Vanspor",
-   "league": "1. Lig",
-   "country": "",
-   "round": "",
-   "score": "2-0",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "13:00",
    "home": "Colchester United",
    "away": "Fleetwood Town",
    "league": "League Two",
@@ -457,20 +435,9 @@
   {
    "date": "2026-12-20",
    "time": "13:00",
-   "home": "Albacete",
-   "away": "Mallorca",
-   "league": "LaLiga2",
-   "country": "",
-   "round": "",
-   "score": "1-1",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "13:30",
-   "home": "Richards Bay",
-   "away": "Siwelele",
-   "league": "Premier Soccer League",
+   "home": "Iğdır",
+   "away": "Vanspor",
+   "league": "1. Lig",
    "country": "",
    "round": "",
    "score": "2-0",
@@ -478,13 +445,24 @@
   },
   {
    "date": "2026-12-20",
-   "time": "13:30",
-   "home": "Cambuur",
-   "away": "FC Groningen",
-   "league": "Eredivisie",
+   "time": "13:00",
+   "home": "Rayo Vallecano",
+   "away": "Málaga",
+   "league": "LaLiga",
    "country": "",
    "round": "",
-   "score": "1-2",
+   "score": "3-2",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "13:00",
+   "home": "Albacete",
+   "away": "Mallorca",
+   "league": "LaLiga2",
+   "country": "",
+   "round": "",
+   "score": "1-1",
    "status": "finished"
   },
   {
@@ -522,24 +500,24 @@
   },
   {
    "date": "2026-12-20",
-   "time": "14:00",
-   "home": "Dinamo Zagreb",
-   "away": "Hajduk Split",
-   "league": "HNL",
+   "time": "13:30",
+   "home": "Richards Bay",
+   "away": "Siwelele",
+   "league": "Premier Soccer League",
    "country": "",
    "round": "",
-   "score": "2-1",
+   "score": "2-0",
    "status": "finished"
   },
   {
    "date": "2026-12-20",
-   "time": "14:00",
-   "home": "Torino",
-   "away": "Cagliari",
-   "league": "Serie A",
+   "time": "13:30",
+   "home": "Cambuur",
+   "away": "FC Groningen",
+   "league": "Eredivisie",
    "country": "",
    "round": "",
-   "score": "1-0",
+   "score": "1-2",
    "status": "finished"
   },
   {
@@ -556,12 +534,12 @@
   {
    "date": "2026-12-20",
    "time": "14:00",
-   "home": "Venezia",
-   "away": "Monza",
-   "league": "Serie A",
+   "home": "Sunderland",
+   "away": "Crystal Palace",
+   "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "1-2",
+   "score": "2-2",
    "status": "finished"
   },
   {
@@ -578,12 +556,23 @@
   {
    "date": "2026-12-20",
    "time": "14:00",
-   "home": "Sunderland",
-   "away": "Crystal Palace",
-   "league": "Premier League",
+   "home": "Venezia",
+   "away": "Monza",
+   "league": "Serie A",
    "country": "",
    "round": "",
-   "score": "2-2",
+   "score": "1-2",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "14:00",
+   "home": "Torino",
+   "away": "Cagliari",
+   "league": "Serie A",
+   "country": "",
+   "round": "",
+   "score": "1-0",
    "status": "finished"
   },
   {
@@ -595,6 +584,17 @@
    "country": "",
    "round": "",
    "score": "0-0",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "14:00",
+   "home": "Dinamo Zagreb",
+   "away": "Hajduk Split",
+   "league": "HNL",
+   "country": "",
+   "round": "",
+   "score": "2-1",
    "status": "finished"
   },
   {
@@ -699,12 +699,12 @@
   {
    "date": "2026-12-20",
    "time": "15:30",
-   "home": "Thun",
-   "away": "Sion",
-   "league": "Super League",
+   "home": "Panathinaikos",
+   "away": "Iraklis",
+   "league": "Super League 1",
    "country": "",
    "round": "",
-   "score": "0-1",
+   "score": "3-1",
    "status": "finished"
   },
   {
@@ -721,23 +721,12 @@
   {
    "date": "2026-12-20",
    "time": "15:30",
-   "home": "Servette",
-   "away": "Young Boys",
+   "home": "Thun",
+   "away": "Sion",
    "league": "Super League",
    "country": "",
    "round": "",
-   "score": "1-2",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "15:30",
-   "home": "Panathinaikos",
-   "away": "Iraklis",
-   "league": "Super League 1",
-   "country": "",
-   "round": "",
-   "score": "3-1",
+   "score": "0-1",
    "status": "finished"
   },
   {
@@ -749,6 +738,17 @@
    "country": "",
    "round": "",
    "score": "4-3",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "15:30",
+   "home": "Servette",
+   "away": "Young Boys",
+   "league": "Super League",
+   "country": "",
+   "round": "",
+   "score": "1-2",
    "status": "finished"
   },
   {
@@ -765,23 +765,23 @@
   {
    "date": "2026-12-20",
    "time": "16:00",
-   "home": "Beşiktaş",
-   "away": "Rizespor",
-   "league": "Super Lig",
-   "country": "",
-   "round": "",
-   "score": "3-0",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "16:00",
    "home": "Muğlaspor",
    "away": "Ankara Keçiörengücü",
    "league": "1. Lig",
    "country": "",
    "round": "",
    "score": "1-3",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "16:00",
+   "home": "Beşiktaş",
+   "away": "Rizespor",
+   "league": "Super Lig",
+   "country": "",
+   "round": "",
+   "score": "3-0",
    "status": "finished"
   },
   {
@@ -798,23 +798,23 @@
   {
    "date": "2026-12-20",
    "time": "16:30",
-   "home": "Arsenal",
-   "away": "Manchester United",
-   "league": "Premier League",
-   "country": "",
-   "round": "",
-   "score": "3-2",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "16:30",
    "home": "Union Berlin",
    "away": "Hoffenheim",
    "league": "Bundesliga",
    "country": "",
    "round": "",
    "score": "1-5",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "16:30",
+   "home": "Arsenal",
+   "away": "Manchester United",
+   "league": "Premier League",
+   "country": "",
+   "round": "",
+   "score": "3-2",
    "status": "finished"
   },
   {
@@ -842,13 +842,13 @@
   {
    "date": "2026-12-20",
    "time": "17:30",
-   "home": "Sporting Gijón",
-   "away": "Leganés",
-   "league": "LaLiga2",
+   "home": "Deportivo Alavés",
+   "away": "Elche",
+   "league": "LaLiga",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-20",
@@ -858,41 +858,8 @@
    "league": "Super League 1",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "17:30",
-   "home": "Union St.Gilloise",
-   "away": "Club Brugge",
-   "league": "First Division A",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "17:30",
-   "home": "Deportivo Alavés",
-   "away": "Elche",
-   "league": "LaLiga",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "17:30",
-   "home": "FC Andorra",
-   "away": "Cádiz",
-   "league": "LaLiga2",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-20",
@@ -902,19 +869,41 @@
    "league": "LaLiga",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-20",
-   "time": "18:00",
-   "home": "Estrela da Amadora",
-   "away": "Marítimo",
-   "league": "Liga Portugal",
+   "time": "17:30",
+   "home": "Sporting Gijón",
+   "away": "Leganés",
+   "league": "LaLiga2",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "3-0",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "17:30",
+   "home": "Union St.Gilloise",
+   "away": "Club Brugge",
+   "league": "First Division A",
+   "country": "",
+   "round": "",
+   "score": "2-2",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "17:30",
+   "home": "FC Andorra",
+   "away": "Cádiz",
+   "league": "LaLiga2",
+   "country": "",
+   "round": "",
+   "score": "1-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-20",
@@ -922,6 +911,17 @@
    "home": "Dinamo Bucureşti",
    "away": "Rapid Bucureşti",
    "league": "Liga I",
+   "country": "",
+   "round": "",
+   "score": "1-2",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "18:00",
+   "home": "Estrela da Amadora",
+   "away": "Marítimo",
+   "league": "Liga Portugal",
    "country": "",
    "round": "",
    "score": "",
