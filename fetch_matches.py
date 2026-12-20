@@ -98,6 +98,8 @@ def arab(today, horizon, out, seen):
     for country, ar in ARAB_COUNTRIES:
         try:
             lg = http_json(API + "/leagues?country=" + urllib.parse.quote(country), H)
+            if lg.get("errors"):
+                print("api errors", country, str(lg.get("errors"))[:120])
             ids = []
             for item in (lg.get("response") or [])[:1]:
                 lid = item.get("league", {}).get("id")
@@ -105,7 +107,13 @@ def arab(today, horizon, out, seen):
                 if lid:
                     ids.append((lid, name))
             for lid, name in ids:
-                fx = http_json(API + "/fixtures?league=%d&season=%d&next=10" % (lid, season), H)
+                fx = {}
+                for try_season in (season, season - 1, season + 1):
+                    fx = http_json(API + "/fixtures?league=%d&season=%d&next=10" % (lid, try_season), H)
+                    if fx.get("response"):
+                        break
+                    if fx.get("errors"):
+                        print("fixtures errors", country, lid, try_season, str(fx.get("errors"))[:120])
                 for f in (fx.get("response") or []):
                     fi = f.get("fixture", {}) or {}
                     tm = f.get("teams", {}) or {}
