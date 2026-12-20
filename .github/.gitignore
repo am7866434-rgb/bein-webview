@@ -1,0 +1,16 @@
+# Signing material must never be committed
+*.jks
+*.keystore
+*.b64
+keystore*
+release.jks
+local.properties
+
+# Build output / scratch
+*.apk
+*.aab
+p.b64
+app/
+playlist_manager_java/
+build/
+.gradle/
