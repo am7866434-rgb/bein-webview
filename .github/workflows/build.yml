@@ -108,6 +108,20 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python3 gen_asset.py
 
+      - name: Info
+        run: |
+          set -euo pipefail
+          CH=$(cat channels_count.txt 2>/dev/null || echo 0)
+          VER="${{ steps.ver.outputs.tag }}"
+          VER="${VER#v}"
+          printf '{\n "name": "\u0644\u0627\u064a\u0641 \u0633\u0627\u062a",\n "version": "%s",\n "channels": %s,\n "sections": 4,\n "download": "https://github.com/${{ github.repository }}/releases/latest/download/app.apk",\n "updated": "%s"\n}\n' "$VER" "$CH" "$(date -u +%Y-%m-%d)" > app-info.json
+          cat app-info.json
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add app-info.json
+          git commit -qm "site: sync $VER ($CH channels)" || echo "no change"
+          git push || echo "push skipped"
+
       - name: Build
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
