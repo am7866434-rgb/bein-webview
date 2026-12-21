@@ -144,11 +144,29 @@ html[dir="rtl"] .drawer-in{inset-inline-start:auto;inset-inline-end:0;transform:
 
   <!-- HOME -->
   <section class="view on" id="v-home">
+    <div class="card" style="text-align:center;margin-bottom:18px;background:linear-gradient(135deg,rgba(53,208,186,.16),rgba(124,92,255,.16))">
+      <h1 style="margin:6px 0 6px">لايف سات <span class="grad">v<span id="heroV">—</span></span></h1>
+      <p class="sub" style="margin:0 0 14px"><b id="heroCh" class="grad">—</b> قناة مباشرة · مباريات · أفلام · مساعد ذكي</p>
+      <a class="btn b-main" id="heroDl" href="#" style="font-size:16px;padding:15px 34px">⬇ تحميل التطبيق</a>
+      <div style="margin-top:12px;color:var(--sub);font-size:12.5px">مجاني · تحديثات مستمرة · أندرويد ٧+</div>
+    </div>
     <h1>منصة <span class="grad">لايف سات</span> — كل شيء في مكان واحد</h1>
     <p class="sub">قنوات مباشرة، مباريات، أفلام ومسلسلات، ومساعد ذكي — بتصميم زجاجي وسرعة استجابة.</p>
     <div class="grid g4" id="kpis"></div>
     <h2>لماذا لايف سات؟</h2>
     <div class="grid g3">
+      <div class="card"><div class="ico">🎨</div><h3>ثيم AMOLED أسود</h3><p>ثلاثة أوضاع: نهاري · ليلي · أسود كامل يوفّر البطارية.</p></div>
+      <div class="card"><div class="ico">⚡</div><h3>قياس سرعة القنوات</h3><p>يختبر ٨ قنوات ويعرض زمن الاستجابة بالملي ثانية قبل المشاهدة.</p></div>
+      <div class="card"><div class="ico">📶</div><h3>مراقبة البيانات</h3><p>استهلاك الميجابايت · وقت المشاهدة · سرعة البث الحالية.</p></div>
+      <div class="card"><div class="ico">🌐</div><h3>ملفات الشبكة</h3><p>واي فاي 1080p · موبايل 720p تلقائيًا لتوفير الباقة.</p></div>
+      <div class="card"><div class="ico">💬</div><h3>استوديو الترجمة</h3><p>تحكّم في حجم ولون وخلفية الترجمة.</p></div>
+      <div class="card"><div class="ico">▶</div><h3>مشغل خارجي</h3><p>افتح أي قناة في VLC أو أي مشغل مثبّت.</p></div>
+      <div class="card"><div class="ico">⏭</div><h3>تنقّل سريع</h3><p>القناة السابقة والتالية بضغطة واحدة.</p></div>
+      <div class="card"><div class="ico">🔍</div><h3>معاينة القناة</h3><p>اضغط مطوّل على أي قناة: فحص السرعة قبل الفتح.</p></div>
+      <div class="card"><div class="ico">📜</div><h3>سجل القنوات</h3><p>آخر ١٠٠ قناة فتحتها، ترجع لأي واحدة بضغطة.</p></div>
+      <div class="card"><div class="ico">🎛️</div><h3>تخصيص الشاشة</h3><p>اختار اللي يظهر في الرئيسية: مميز اليوم · آخر ما شاهدت · الأكثر مشاهدة.</p></div>
+      <div class="card"><div class="ico">🛺</div><h3>مساعد بلهجة مصرية</h3><p>يتكلم في أي موضوع، ويفتح القناة بأمرك، ومبيخترعش محتوى مش موجود.</p></div>
+      <div class="card"><div class="ico">📺</div><h3>دعم Android TV</h3><p>يفتح من لانشر التلفاز ويتنقل بالريموت.</p></div>
       <div class="card"><div class="ico">📺</div><h3>قنوات مباشرة</h3><p>مئات القنوات العربية مرتّبة في أقسام واضحة.</p></div>
       <div class="card"><div class="ico">🤖</div><h3>مساعد ذكي</h3><p>اسأل بأي صياغة — يرشّح لك ويوصلك للمحتوى.</p></div>
       <div class="card"><div class="ico">⚡</div><h3>فحص صحة البث</h3><p>اختبار الروابط وقياس زمن الاستجابة لكل قناة.</p></div>
@@ -286,7 +304,9 @@ function renderInfo(){
   ["#hv","#uv","#dv","#fv"].forEach(function(s){if($(s))$(s).textContent="v"+(i.version||"—")});
   if($("#hc"))$("#hc").textContent=(i.channels||"—");
   if($("#uu"))$("#uu").textContent=i.updated||"—";
-  ["#dlbtn","#udl"].forEach(function(s){if($(s))$(s).href=dl});
+  ["#dlbtn","#udl","#heroDl"].forEach(function(s){if($(s))$(s).href=dl});
+  if($("#heroV"))$("#heroV").textContent=(i.version||"—");
+  if($("#heroCh"))$("#heroCh").textContent=(i.channels||"—");
   if($("#qr"))$("#qr").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(dl);
   var k=[["📺",i.channels||"—","قناة مباشرة"],["🗂️",i.sections||"—","قسم منظّم"],["📦","6","باقة"],["🔄",(state.data.changelog||[]).length,"إصدار مُسجّل"]];
   $("#kpis").innerHTML=k.map(function(x){return '<div class="card kpi"><div class="v">'+x[1]+'</div><div class="k">'+x[2]+'</div></div>'}).join("");
