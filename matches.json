@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T16:44:12Z",
+ "updated": "2026-12-22T17:39:38Z",
  "count": 279,
  "arab": 21,
  "matches": [
@@ -72,24 +72,24 @@
   {
    "date": "2026-12-22",
    "time": "15:00",
-   "home": "Asyut Petroleum",
-   "away": "Al Sharkeyah-ENPPI",
-   "league": "Premier League",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-22",
-   "time": "15:00",
    "home": "Abo Qir Semad",
    "away": "Wadi Degla FC",
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-0",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "15:00",
+   "home": "Asyut Petroleum",
+   "away": "Al Sharkeyah-ENPPI",
+   "league": "Premier League",
+   "country": "",
+   "round": "",
+   "score": "1-2",
+   "status": "finished"
   },
   {
    "date": "2026-12-22",
@@ -99,7 +99,7 @@
    "league": "Saudi First Division",
    "country": "",
    "round": "",
-   "score": "0-0",
+   "score": "2-1",
    "status": "finished"
   },
   {
