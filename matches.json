@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T19:45:06Z",
+ "updated": "2026-12-22T20:38:30Z",
  "count": 279,
  "arab": 21,
  "matches": [
@@ -39,23 +39,23 @@
   {
    "date": "2026-12-22",
    "time": "12:15",
-   "home": "Al-Zulfi",
-   "away": "Al Akhdoud",
-   "league": "Saudi First Division",
-   "country": "",
-   "round": "",
-   "score": "3-2",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-22",
-   "time": "12:15",
    "home": "Al-Raed",
    "away": "Al-Jandal",
    "league": "Saudi First Division",
    "country": "",
    "round": "",
    "score": "2-1",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "12:15",
+   "home": "Al-Zulfi",
+   "away": "Al Akhdoud",
+   "league": "Saudi First Division",
+   "country": "",
+   "round": "",
+   "score": "3-2",
    "status": "finished"
   },
   {
@@ -116,24 +116,24 @@
   {
    "date": "2026-12-22",
    "time": "18:00",
-   "home": "National Bank",
-   "away": "Olympic El Qanah FC",
-   "league": "Premier League",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-22",
-   "time": "18:00",
    "home": "Ghazl Al Mahalla",
    "away": "Al Mokawloon Al Arab",
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-1",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "18:00",
+   "home": "National Bank",
+   "away": "Olympic El Qanah FC",
+   "league": "Premier League",
+   "country": "",
+   "round": "",
+   "score": "2-2",
+   "status": "finished"
   },
   {
    "date": "2026-12-22",
