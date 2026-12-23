@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:49:57Z",
+ "updated": "2026-12-23T13:54:56Z",
  "count": 333,
  "arab": 21,
  "matches": [
@@ -11,8 +11,8 @@
    "league": "Thai League 1",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-23",
@@ -22,8 +22,8 @@
    "league": "Thai League 1",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-1",
+   "status": "finished"
   },
   {
    "date": "2026-12-23",
@@ -61,8 +61,8 @@
   {
    "date": "2026-12-23",
    "time": "12:50",
-   "home": "Hatta",
-   "away": "Dubai United",
+   "home": "Kalba",
+   "away": "Bani Yas",
    "league": "Pro League",
    "country": "",
    "round": "",
@@ -72,8 +72,8 @@
   {
    "date": "2026-12-23",
    "time": "12:50",
-   "home": "Kalba",
-   "away": "Bani Yas",
+   "home": "Hatta",
+   "away": "Dubai United",
    "league": "Pro League",
    "country": "",
    "round": "",
@@ -138,9 +138,9 @@
   {
    "date": "2026-12-23",
    "time": "18:00",
-   "home": "Olympiacos",
-   "away": "AEK Athens",
-   "league": "Super League 1",
+   "home": "Zamalek SC",
+   "away": "Tala'ea El Gaish",
+   "league": "Premier League",
    "country": "",
    "round": "",
    "score": "",
@@ -149,9 +149,9 @@
   {
    "date": "2026-12-23",
    "time": "18:00",
-   "home": "Zamalek SC",
-   "away": "Tala'ea El Gaish",
-   "league": "Premier League",
+   "home": "Olympiacos",
+   "away": "AEK Athens",
+   "league": "Super League 1",
    "country": "",
    "round": "",
    "score": "",
