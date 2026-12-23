@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:47:14Z",
+ "updated": "2026-12-23T15:43:09Z",
  "count": 333,
  "arab": 21,
  "matches": [
@@ -61,24 +61,24 @@
   {
    "date": "2026-12-23",
    "time": "12:50",
-   "home": "Kalba",
-   "away": "Bani Yas",
-   "league": "Pro League",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-23",
-   "time": "12:50",
    "home": "Hatta",
    "away": "Dubai United",
    "league": "Pro League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-0",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "12:50",
+   "home": "Kalba",
+   "away": "Bani Yas",
+   "league": "Pro League",
+   "country": "",
+   "round": "",
+   "score": "1-1",
+   "status": "finished"
   },
   {
    "date": "2026-12-23",
