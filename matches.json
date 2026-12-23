@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:43:10Z",
+ "updated": "2026-12-23T17:41:26Z",
  "count": 333,
  "arab": 21,
  "matches": [
@@ -99,8 +99,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "5-2",
+   "status": "finished"
   },
   {
    "date": "2026-12-23",
@@ -110,8 +110,8 @@
    "league": "Pro League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-2",
+   "status": "finished"
   },
   {
    "date": "2026-12-23",
