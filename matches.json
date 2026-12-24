@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24T21:32:05Z",
- "count": 369,
+ "updated": "2026-12-24T22:34:08Z",
+ "count": 379,
  "arab": 21,
  "matches": [
   {
@@ -3509,6 +3509,116 @@
    "league": "Liga Portugal",
    "country": "",
    "round": "",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "",
+   "home": "Real Madrid CF",
+   "away": "Getafe CF",
+   "league": "الدوري الإسباني",
+   "country": "",
+   "round": "Matchday 18",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "",
+   "home": "Real Sociedad de Fútbol",
+   "away": "CA Osasuna",
+   "league": "الدوري الإسباني",
+   "country": "",
+   "round": "Matchday 18",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "",
+   "home": "Levante UD",
+   "away": "Valencia CF",
+   "league": "الدوري الإسباني",
+   "country": "",
+   "round": "Matchday 18",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "",
+   "home": "Real Racing Club de Santander",
+   "away": "Athletic Club",
+   "league": "الدوري الإسباني",
+   "country": "",
+   "round": "Matchday 18",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "",
+   "home": "Málaga CF",
+   "away": "Elche CF",
+   "league": "الدوري الإسباني",
+   "country": "",
+   "round": "Matchday 18",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "",
+   "home": "Real Betis Balompié",
+   "away": "Deportivo Alavés",
+   "league": "الدوري الإسباني",
+   "country": "",
+   "round": "Matchday 18",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "",
+   "home": "RC Celta de Vigo",
+   "away": "RC Deportivo La Coruña",
+   "league": "الدوري الإسباني",
+   "country": "",
+   "round": "Matchday 18",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "",
+   "home": "RCD Espanyol de Barcelona",
+   "away": "FC Barcelona",
+   "league": "الدوري الإسباني",
+   "country": "",
+   "round": "Matchday 18",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "",
+   "home": "Villarreal CF",
+   "away": "Sevilla FC",
+   "league": "الدوري الإسباني",
+   "country": "",
+   "round": "Matchday 18",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "",
+   "home": "Rayo Vallecano de Madrid",
+   "away": "Club Atlético de Madrid",
+   "league": "الدوري الإسباني",
+   "country": "",
+   "round": "Matchday 18",
    "score": "",
    "status": "upcoming"
   },
