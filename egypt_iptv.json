@@ -1,0 +1,357 @@
+[
+ {
+  "name": "beIN Sports",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_hd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports News",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sports_news/index.m3u8"
+ },
+ {
+  "name": "beIN Sports USA",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/en/us/unit/bein_sports/index.m3u8"
+ },
+ {
+  "name": "beIN Sports 1",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fhd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports 1 Turk",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_1/index.m3u8"
+ },
+ {
+  "name": "beIN Sports English 1",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_en_hd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports 2",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fhd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports 2 Turk",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_2/index.m3u8"
+ },
+ {
+  "name": "beIN Sports 3",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_3_fhd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports 3 Turk",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_3/index.m3u8"
+ },
+ {
+  "name": "beIN Sports 4",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_4_fhd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports 4 Turk",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_4/index.m3u8"
+ },
+ {
+  "name": "beIN Sports 5",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_5_fhd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports 6",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_6_fhd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports 7",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_7_fhd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports 8",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_8_fhd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports 9",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_9_fhd/index.m3u8"
+ },
+ {
+  "name": "beIN SPORTS XTRA",
+  "grp": "beIN Sports",
+  "url": "https://bein-xtra-bein.amagi.tv/playlist.m3u8"
+ },
+ {
+  "name": "beIN SPORTS XTRA en Espanol",
+  "grp": "beIN Sports",
+  "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8"
+ },
+ {
+  "name": "beIN Sports Xtra 1",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_1_hd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports Xtra 2",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_2_hd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports Xtra 3",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_3_hd/index.m3u8"
+ },
+ {
+  "name": "beIN 4K",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_4k_hdr/index.m3u8"
+ },
+ {
+  "name": "beIN Sports Xtra 4",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_4_hd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports Xtra 5",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_5_hd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports Xtra 6",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_6_hd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports Xtra 7",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_7_hd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports Xtra 8",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_8_hd/index.m3u8"
+ },
+ {
+  "name": "beIN Sports Xtra 9",
+  "grp": "beIN Sports",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_9_hd/index.m3u8"
+ },
+ {
+  "name": "beIN Gourmet",
+  "grp": "beIN Entertainment",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_gourmet_hd/index.m3u8"
+ },
+ {
+  "name": "beIN Drama 1",
+  "grp": "beIN Entertainment",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_drama_hd/index.m3u8"
+ },
+ {
+  "name": "beIN Movies 1 Premiere",
+  "grp": "beIN Entertainment",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_1/index.m3u8"
+ },
+ {
+  "name": "beIN Series 1",
+  "grp": "beIN Entertainment",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_series_hd_1/index.m3u8"
+ },
+ {
+  "name": "beIN Movies 2 Action",
+  "grp": "beIN Entertainment",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_2/index.m3u8"
+ },
+ {
+  "name": "beIN Series 2",
+  "grp": "beIN Entertainment",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_series_hd_2/index.m3u8"
+ },
+ {
+  "name": "beIN Movies 3 Drama",
+  "grp": "beIN Entertainment",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_3/index.m3u8"
+ },
+ {
+  "name": "beIN Movies 4 Family",
+  "grp": "beIN Entertainment",
+  "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_4/index.m3u8"
+ },
+ {
+  "name": "OSN",
+  "grp": "OSN",
+  "url": "http://osnmedia.servicecdn.ru/streams/17603_88089/playlist.m3u8"
+ },
+ {
+  "name": "OSN Family",
+  "grp": "OSN",
+  "url": "http://edge02.cdn.omxx.net/live/ar/ae/osn/movies_Family/index.m3u8"
+ },
+ {
+  "name": "OSN Mezze",
+  "grp": "OSN",
+  "url": "http://edge02.cdn.omxx.net/live/ar/ae/osn/mezze/index.m3u8"
+ },
+ {
+  "name": "OSN Movies Action",
+  "grp": "OSN",
+  "url": "http://edge02.cdn.omxx.net/live/ar/ae/osn/movies_action/index.m3u8"
+ },
+ {
+  "name": "OSN Movies Hollywood",
+  "grp": "OSN",
+  "url": "http://edge02.cdn.omxx.net/live/ar/ae/osn/movies_hollywood/index.m3u8"
+ },
+ {
+  "name": "OSN Movies Premiere",
+  "grp": "OSN",
+  "url": "http://edge02.cdn.omxx.net:80/live/ar/ae/osn/movies_premiere/index.m3u8"
+ },
+ {
+  "name": "OSN Series Prime",
+  "grp": "OSN",
+  "url": "http://edge02.cdn.omxx.net/live/ar/ae/osn/crime/index.m3u8"
+ },
+ {
+  "name": "OSN Showcase",
+  "grp": "OSN",
+  "url": "http://edge02.cdn.omxx.net/live/ar/ae/osn/showcase/index.m3u8"
+ },
+ {
+  "name": "OSN Showcase Classics",
+  "grp": "OSN",
+  "url": "http://edge02.cdn.omxx.net/live/ar/ae/osn/showcase_classics/index.m3u8"
+ },
+ {
+  "name": "OSN Yahala",
+  "grp": "OSN",
+  "url": "http://edge02.cdn.omxx.net/live/ar/ae/osn/yahala/index.m3u8"
+ },
+ {
+  "name": "OSN Yahala Bil Arabi",
+  "grp": "OSN",
+  "url": "http://edge02.cdn.omxx.net/live/ar/ae/osn/yahala_bil_arabi/index.m3u8"
+ },
+ {
+  "name": "Aghapy TV",
+  "grp": "قنوات مصرية",
+  "url": "https://5b622f07944df.streamlock.net/aghapy.tv/aghapy.smil/playlist.m3u8"
+ },
+ {
+  "name": "Al Ghad TV",
+  "grp": "قنوات مصرية",
+  "url": "https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8"
+ },
+ {
+  "name": "Al Kahera Wal Nas",
+  "grp": "قنوات مصرية",
+  "url": "http://edge02.cdn.omxx.net/live/ar/eg/xx/alkahera_wal_nas/index.m3u8"
+ },
+ {
+  "name": "Al Qahera News",
+  "grp": "قنوات مصرية",
+  "url": "http://edge02.cdn.omxx.net/live/ar/eg/xx/alqahera_news/index.m3u8"
+ },
+ {
+  "name": "CBC",
+  "grp": "قنوات مصرية",
+  "url": "http://edge02.cdn.omxx.net/live/ar/eg/cbc/cbc/index.m3u8"
+ },
+ {
+  "name": "CBC Drama",
+  "grp": "قنوات مصرية",
+  "url": "http://edge02.cdn.omxx.net/live/ar/eg/cbc/cbc_drama/index.m3u8"
+ },
+ {
+  "name": "CBC Sofra",
+  "grp": "قنوات مصرية",
+  "url": "http://edge02.cdn.omxx.net/live/ar/eg/cbc/cbc_sofra/index.m3u8"
+ },
+ {
+  "name": "DMC",
+  "grp": "قنوات مصرية",
+  "url": "http://edge02.cdn.omxx.net/live/ar/eg/dmc/dmc/index.m3u8"
+ },
+ {
+  "name": "DMC Drama",
+  "grp": "قنوات مصرية",
+  "url": "http://edge02.cdn.omxx.net/live/ar/eg/dmc/dmc_drama/index.m3u8"
+ },
+ {
+  "name": "Extra Live",
+  "grp": "قنوات مصرية",
+  "url": "http://edge02.cdn.omxx.net/live/ar/eg/xx/extra_live/index.m3u8"
+ },
+ {
+  "name": "Extra News",
+  "grp": "قنوات مصرية",
+  "url": "http://edge02.cdn.omxx.net/live/ar/eg/xx/extra_news/index.m3u8"
+ },
+ {
+  "name": "Hya TV",
+  "grp": "قنوات مصرية",
+  "url": "http://edge02.cdn.omxx.net/live/ar/eg/xx/hya/index.m3u8"
+ },
+ {
+  "name": "Koogi TV",
+  "grp": "قنوات مصرية",
+  "url": "https://5d658d7e9f562.streamlock.net/koogi.tv/koogi.smil/playlist.m3u8"
+ },
+ {
+  "name": "Mazzika",
+  "grp": "قنوات مصرية",
+  "url": "http://149.100.11.235:8080/Mazzika/index.m3u8"
+ },
+ {
+  "name": "MBC Masr",
+  "grp": "قنوات مصرية",
+  "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8"
+ },
+ {
+  "name": "Mix Bel Araby",
+  "grp": "قنوات مصرية",
+  "url": "http://edge02.cdn.omxx.net/live/ar/eg/xx/mix_bel_araby/index.m3u8"
+ },
+ {
+  "name": "Mix One",
+  "grp": "قنوات مصرية",
+  "url": "http://edge02.cdn.omxx.net/live/ar/eg/xx/mix_one/index.m3u8"
+ },
+ {
+  "name": "TeN",
+  "grp": "قنوات مصرية",
+  "url": "http://edge02.cdn.omxx.net/live/ar/eg/xx/ten/index.m3u8"
+ },
+ {
+  "name": "Watan TV",
+  "grp": "قنوات مصرية",
+  "url": "https://rp.tactivemedia.com/watantv_source/live/playlist.m3u8"
+ },
+ {
+  "name": "MBC 1 Egypt",
+  "grp": "قنوات مصرية",
+  "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-na/eec141533c90dd34722c503a296dd0d8/index.m3u8"
+ },
+ {
+  "name": "Al Kahera Wal Nas 2",
+  "grp": "قنوات مصرية",
+  "url": "http://edge02.cdn.omxx.net/live/ar/eg/xx/alkahera_wal_nas_2/index.m3u8"
+ },
+ {
+  "name": "MBC Masr 2",
+  "grp": "قنوات مصرية",
+  "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8"
+ },
+ {
+  "name": "El Radio 9090 FM",
+  "grp": "قنوات مصرية",
+  "url": "https://9090video.mobtada.com/hls/stream.m3u8"
+ }
+]
