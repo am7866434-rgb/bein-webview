@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24T20:34:33Z",
- "count": 379,
+ "updated": "2026-12-24T21:32:05Z",
+ "count": 369,
  "arab": 21,
  "matches": [
   {
@@ -61,23 +61,23 @@
   {
    "date": "2026-12-24",
    "time": "18:00",
-   "home": "Suez Petrojet",
-   "away": "Modern Sport FC",
-   "league": "Premier League",
-   "country": "",
-   "round": "",
-   "score": "0-1",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-24",
-   "time": "18:00",
    "home": "Ceramica Cleopatra",
    "away": "Al Ahly SC",
    "league": "Premier League",
    "country": "",
    "round": "",
    "score": "2-2",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "18:00",
+   "home": "Suez Petrojet",
+   "away": "Modern Sport FC",
+   "league": "Premier League",
+   "country": "",
+   "round": "",
+   "score": "0-1",
    "status": "finished"
   },
   {
@@ -3509,116 +3509,6 @@
    "league": "Liga Portugal",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-03",
-   "time": "",
-   "home": "Real Madrid CF",
-   "away": "Getafe CF",
-   "league": "الدوري الإسباني",
-   "country": "",
-   "round": "Matchday 18",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-03",
-   "time": "",
-   "home": "Real Sociedad de Fútbol",
-   "away": "CA Osasuna",
-   "league": "الدوري الإسباني",
-   "country": "",
-   "round": "Matchday 18",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-03",
-   "time": "",
-   "home": "Levante UD",
-   "away": "Valencia CF",
-   "league": "الدوري الإسباني",
-   "country": "",
-   "round": "Matchday 18",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-03",
-   "time": "",
-   "home": "Real Racing Club de Santander",
-   "away": "Athletic Club",
-   "league": "الدوري الإسباني",
-   "country": "",
-   "round": "Matchday 18",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-03",
-   "time": "",
-   "home": "Málaga CF",
-   "away": "Elche CF",
-   "league": "الدوري الإسباني",
-   "country": "",
-   "round": "Matchday 18",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-03",
-   "time": "",
-   "home": "Real Betis Balompié",
-   "away": "Deportivo Alavés",
-   "league": "الدوري الإسباني",
-   "country": "",
-   "round": "Matchday 18",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-03",
-   "time": "",
-   "home": "RC Celta de Vigo",
-   "away": "RC Deportivo La Coruña",
-   "league": "الدوري الإسباني",
-   "country": "",
-   "round": "Matchday 18",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-03",
-   "time": "",
-   "home": "RCD Espanyol de Barcelona",
-   "away": "FC Barcelona",
-   "league": "الدوري الإسباني",
-   "country": "",
-   "round": "Matchday 18",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-03",
-   "time": "",
-   "home": "Villarreal CF",
-   "away": "Sevilla FC",
-   "league": "الدوري الإسباني",
-   "country": "",
-   "round": "Matchday 18",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-03",
-   "time": "",
-   "home": "Rayo Vallecano de Madrid",
-   "away": "Club Atlético de Madrid",
-   "league": "الدوري الإسباني",
-   "country": "",
-   "round": "Matchday 18",
    "score": "",
    "status": "upcoming"
   },
