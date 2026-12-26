@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:27:44Z",
+ "updated": "2026-12-26T17:59:40Z",
  "count": 401,
  "arab": 24,
  "matches": [
@@ -50,12 +50,12 @@
   {
    "date": "2026-12-26",
    "time": "12:30",
-   "home": "Bolton Wanderers",
-   "away": "Burnley",
+   "home": "Sheffield United",
+   "away": "Middlesbrough",
    "league": "Championship",
    "country": "",
    "round": "",
-   "score": "2-1",
+   "score": "1-0",
    "status": "finished"
   },
   {
@@ -83,12 +83,12 @@
   {
    "date": "2026-12-26",
    "time": "12:30",
-   "home": "Sheffield United",
-   "away": "Middlesbrough",
+   "home": "Bolton Wanderers",
+   "away": "Burnley",
    "league": "Championship",
    "country": "",
    "round": "",
-   "score": "1-0",
+   "score": "2-1",
    "status": "finished"
   },
   {
@@ -145,17 +145,6 @@
    "round": "",
    "score": "2-1",
    "status": "finished"
-  },
-  {
-   "date": "2026-12-26",
-   "time": "15:00",
-   "home": "Fleetwood Town",
-   "away": "Crewe Alexandra",
-   "league": "League Two",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
   },
   {
    "date": "2026-12-26",
@@ -364,6 +353,17 @@
    "country": "",
    "round": "",
    "score": "2-0",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "home": "Cardiff City",
+   "away": "Millwall",
+   "league": "Championship",
+   "country": "",
+   "round": "",
+   "score": "0-1",
    "status": "finished"
   },
   {
@@ -578,17 +578,6 @@
   {
    "date": "2026-12-26",
    "time": "15:00",
-   "home": "Cardiff City",
-   "away": "Millwall",
-   "league": "Championship",
-   "country": "",
-   "round": "",
-   "score": "0-1",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-26",
-   "time": "15:00",
    "home": "Everton FC",
    "away": "Sunderland AFC",
    "league": "الدوري الإنجليزي",
@@ -629,6 +618,17 @@
    "round": "Matchday 17",
    "score": "",
    "status": "upcoming"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:30",
+   "home": "Fleetwood Town",
+   "away": "Crewe Alexandra",
+   "league": "League Two",
+   "country": "",
+   "round": "",
+   "score": "1-1",
+   "status": "finished"
   },
   {
    "date": "2026-12-26",
