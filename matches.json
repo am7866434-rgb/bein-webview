@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:59:40Z",
+ "updated": "2026-12-26T18:42:51Z",
  "count": 401,
  "arab": 24,
  "matches": [
@@ -50,12 +50,12 @@
   {
    "date": "2026-12-26",
    "time": "12:30",
-   "home": "Sheffield United",
-   "away": "Middlesbrough",
+   "home": "Bolton Wanderers",
+   "away": "Burnley",
    "league": "Championship",
    "country": "",
    "round": "",
-   "score": "1-0",
+   "score": "2-1",
    "status": "finished"
   },
   {
@@ -83,12 +83,12 @@
   {
    "date": "2026-12-26",
    "time": "12:30",
-   "home": "Bolton Wanderers",
-   "away": "Burnley",
+   "home": "Sheffield United",
+   "away": "Middlesbrough",
    "league": "Championship",
    "country": "",
    "round": "",
-   "score": "2-1",
+   "score": "1-0",
    "status": "finished"
   },
   {
@@ -112,6 +112,28 @@
    "round": "Matchday 17",
    "score": "",
    "status": "upcoming"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "home": "Burton Albion",
+   "away": "Sheffield Wednesday",
+   "league": "League One",
+   "country": "",
+   "round": "",
+   "score": "1-1",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "home": "Doncaster Rovers",
+   "away": "Wigan Athletic",
+   "league": "League One",
+   "country": "",
+   "round": "",
+   "score": "2-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-26",
@@ -144,28 +166,6 @@
    "country": "",
    "round": "",
    "score": "2-1",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-26",
-   "time": "15:00",
-   "home": "Rotherham United",
-   "away": "Rochdale",
-   "league": "League Two",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-26",
-   "time": "15:00",
-   "home": "Barnet",
-   "away": "Colchester United",
-   "league": "League Two",
-   "country": "",
-   "round": "",
-   "score": "2-0",
    "status": "finished"
   },
   {
@@ -210,6 +210,17 @@
    "country": "",
    "round": "",
    "score": "5-1",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "home": "Rotherham United",
+   "away": "Rochdale",
+   "league": "League Two",
+   "country": "",
+   "round": "",
+   "score": "2-3",
    "status": "finished"
   },
   {
@@ -292,12 +303,34 @@
   {
    "date": "2026-12-26",
    "time": "15:00",
+   "home": "Ipswich Town",
+   "away": "Brentford",
+   "league": "Premier League",
+   "country": "",
+   "round": "",
+   "score": "0-0",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
    "home": "Kortrijk",
    "away": "Cercle Brugge",
    "league": "First Division A",
    "country": "",
    "round": "",
    "score": "0-1",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "home": "Barnet",
+   "away": "Colchester United",
+   "league": "League Two",
+   "country": "",
+   "round": "",
+   "score": "2-0",
    "status": "finished"
   },
   {
@@ -331,28 +364,6 @@
    "country": "",
    "round": "",
    "score": "0-2",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-26",
-   "time": "15:00",
-   "home": "Burton Albion",
-   "away": "Sheffield Wednesday",
-   "league": "League One",
-   "country": "",
-   "round": "",
-   "score": "1-1",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-26",
-   "time": "15:00",
-   "home": "Doncaster Rovers",
-   "away": "Wigan Athletic",
-   "league": "League One",
-   "country": "",
-   "round": "",
-   "score": "2-0",
    "status": "finished"
   },
   {
@@ -435,12 +446,12 @@
   {
    "date": "2026-12-26",
    "time": "15:00",
-   "home": "Ipswich Town",
-   "away": "Brentford",
+   "home": "Fulham",
+   "away": "Brighton & Hove Albion",
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "0-0",
+   "score": "0-4",
    "status": "finished"
   },
   {
@@ -452,17 +463,6 @@
    "country": "",
    "round": "",
    "score": "1-0",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-26",
-   "time": "15:00",
-   "home": "Fulham",
-   "away": "Brighton & Hove Albion",
-   "league": "Premier League",
-   "country": "",
-   "round": "",
-   "score": "0-4",
    "status": "finished"
   },
   {
@@ -638,8 +638,8 @@
    "league": "Serie B",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "6-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-26",
