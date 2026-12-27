@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T23:02:00Z",
+ "updated": "2026-12-27T23:59:10Z",
  "count": 366,
  "arab": 27,
  "matches": [
@@ -501,8 +501,8 @@
   {
    "date": "2026-12-29",
    "time": "15:00",
-   "home": "Olympic El Qanah FC",
-   "away": "Suez Petrojet",
+   "home": "Wadi Degla FC",
+   "away": "Asyut Petroleum",
    "league": "Premier League",
    "country": "",
    "round": "",
@@ -512,8 +512,8 @@
   {
    "date": "2026-12-29",
    "time": "15:00",
-   "home": "Wadi Degla FC",
-   "away": "Asyut Petroleum",
+   "home": "Olympic El Qanah FC",
+   "away": "Suez Petrojet",
    "league": "Premier League",
    "country": "",
    "round": "",
