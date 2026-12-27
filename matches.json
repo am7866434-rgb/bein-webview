@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:24:06Z",
+ "updated": "2026-12-27T14:09:09Z",
  "count": 366,
  "arab": 27,
  "matches": [
@@ -50,24 +50,24 @@
   {
    "date": "2026-12-27",
    "time": "11:30",
-   "home": "Modena",
-   "away": "Palermo",
-   "league": "Serie B",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-27",
-   "time": "11:30",
    "home": "Sisaket United",
    "away": "Pattani FC",
    "league": "Thai League 1",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-0",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "11:30",
+   "home": "Modena",
+   "away": "Palermo",
+   "league": "Serie B",
+   "country": "",
+   "round": "",
+   "score": "1-1",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
@@ -77,8 +77,8 @@
    "league": "Premiership",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
@@ -88,8 +88,8 @@
    "league": "Thai League 1",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-2",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
