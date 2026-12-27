@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T17:03:21Z",
+ "updated": "2026-12-27T17:58:51Z",
  "count": 366,
  "arab": 27,
  "matches": [
@@ -127,6 +127,28 @@
   {
    "date": "2026-12-27",
    "time": "14:00",
+   "home": "Arezzo",
+   "away": "Vicenza",
+   "league": "Serie B",
+   "country": "",
+   "round": "",
+   "score": "1-1",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "14:00",
+   "home": "Catanzaro",
+   "away": "Empoli",
+   "league": "Serie B",
+   "country": "",
+   "round": "",
+   "score": "0-0",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "14:00",
    "home": "Cremonese",
    "away": "Ascoli",
    "league": "Serie B",
@@ -144,28 +166,6 @@
    "country": "",
    "round": "",
    "score": "1-0",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-27",
-   "time": "14:00",
-   "home": "Catanzaro",
-   "away": "Empoli",
-   "league": "Serie B",
-   "country": "",
-   "round": "",
-   "score": "0-0",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-27",
-   "time": "14:00",
-   "home": "Arezzo",
-   "away": "Vicenza",
-   "league": "Serie B",
-   "country": "",
-   "round": "",
-   "score": "1-1",
    "status": "finished"
   },
   {
@@ -220,8 +220,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
@@ -231,8 +231,8 @@
    "league": "Liga Portugal",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "4-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
