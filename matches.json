@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T15:01:05Z",
+ "updated": "2026-12-27T16:00:39Z",
  "count": 366,
  "arab": 27,
  "matches": [
@@ -105,17 +105,6 @@
   {
    "date": "2026-12-27",
    "time": "14:00",
-   "home": "Catanzaro",
-   "away": "Empoli",
-   "league": "Serie B",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-27",
-   "time": "14:00",
    "home": "Arezzo",
    "away": "LR Vicenza",
    "league": "Serie B",
@@ -132,8 +121,8 @@
    "league": "Serie B",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-3",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
@@ -143,30 +132,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-27",
-   "time": "14:00",
-   "home": "Mantova",
-   "away": "Padova",
-   "league": "Serie B",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-27",
-   "time": "14:00",
-   "home": "Virtus Entella",
-   "away": "Benevento",
-   "league": "Serie B",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-3",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
@@ -176,8 +143,19 @@
    "league": "Serie B",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-1",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "14:00",
+   "home": "Catanzaro",
+   "away": "Empoli",
+   "league": "Serie B",
+   "country": "",
+   "round": "",
+   "score": "0-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
@@ -187,8 +165,30 @@
    "league": "Serie B",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-1",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "14:00",
+   "home": "Mantova",
+   "away": "Padova",
+   "league": "Serie B",
+   "country": "",
+   "round": "",
+   "score": "1-0",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "14:00",
+   "home": "Virtus Entella",
+   "away": "Benevento",
+   "league": "Serie B",
+   "country": "",
+   "round": "",
+   "score": "1-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
