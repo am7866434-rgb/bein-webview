@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T20:29:29Z",
+ "updated": "2026-12-27T21:06:31Z",
  "count": 366,
  "arab": 27,
  "matches": [
@@ -286,8 +286,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
@@ -297,8 +297,8 @@
    "league": "First Division A",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-1",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
@@ -308,8 +308,8 @@
    "league": "Serie B",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-3",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
@@ -319,8 +319,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-1",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
