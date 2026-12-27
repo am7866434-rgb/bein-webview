@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T17:58:51Z",
+ "updated": "2026-12-27T18:42:03Z",
  "count": 366,
  "arab": 27,
  "matches": [
@@ -50,23 +50,23 @@
   {
    "date": "2026-12-27",
    "time": "11:30",
-   "home": "Sisaket United",
-   "away": "Pattani FC",
-   "league": "Thai League 1",
-   "country": "",
-   "round": "",
-   "score": "0-0",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-27",
-   "time": "11:30",
    "home": "Modena",
    "away": "Palermo",
    "league": "Serie B",
    "country": "",
    "round": "",
    "score": "1-1",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "11:30",
+   "home": "Sisaket United",
+   "away": "Pattani FC",
+   "league": "Thai League 1",
+   "country": "",
+   "round": "",
+   "score": "0-0",
    "status": "finished"
   },
   {
@@ -242,8 +242,8 @@
    "league": "Serie B",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
@@ -253,8 +253,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-27",
@@ -611,9 +611,9 @@
   {
    "date": "2026-12-29",
    "time": "18:00",
-   "home": "Wrexham",
-   "away": "Blackburn Rovers",
-   "league": "Championship",
+   "home": "Beitar Jerusalem",
+   "away": "Bnei Sakhnin",
+   "league": "Ligat ha'Al",
    "country": "",
    "round": "",
    "score": "",
@@ -622,9 +622,9 @@
   {
    "date": "2026-12-29",
    "time": "18:00",
-   "home": "Beitar Jerusalem",
-   "away": "Bnei Sakhnin",
-   "league": "Ligat ha'Al",
+   "home": "Wrexham",
+   "away": "Blackburn Rovers",
+   "league": "Championship",
    "country": "",
    "round": "",
    "score": "",
