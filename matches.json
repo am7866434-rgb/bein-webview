@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T19:44:11Z",
+ "updated": "2026-12-28T20:35:46Z",
  "count": 346,
  "arab": 32,
  "matches": [
@@ -72,24 +72,13 @@
   {
    "date": "2026-12-28",
    "time": "18:00",
-   "home": "Marítimo",
-   "away": "Braga",
-   "league": "Liga Portugal",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-28",
-   "time": "18:00",
    "home": "Olympic El Qanah FC",
    "away": "Suez Petrojet",
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-28",
@@ -99,8 +88,19 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "3-0",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "18:00",
+   "home": "Marítimo",
+   "away": "Braga",
+   "league": "Liga Portugal",
+   "country": "",
+   "round": "",
+   "score": "0-2",
+   "status": "finished"
   },
   {
    "date": "2026-12-28",
@@ -1051,6 +1051,17 @@
   {
    "date": "2026-12-30",
    "time": "19:45",
+   "home": "St. Johnstone",
+   "away": "Heart of Midlothian",
+   "league": "Premiership",
+   "country": "",
+   "round": "",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2026-12-30",
+   "time": "19:45",
    "home": "Rangers",
    "away": "Dundee FC",
    "league": "Premiership",
@@ -1064,17 +1075,6 @@
    "time": "19:45",
    "home": "Hibernian",
    "away": "St. Mirren",
-   "league": "Premiership",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "19:45",
-   "home": "St. Johnstone",
-   "away": "Heart of Midlothian",
    "league": "Premiership",
    "country": "",
    "round": "",
