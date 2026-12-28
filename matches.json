@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:42:07Z",
+ "updated": "2026-12-28T18:43:02Z",
  "count": 346,
  "arab": 32,
  "matches": [
@@ -50,23 +50,23 @@
   {
    "date": "2026-12-28",
    "time": "15:00",
-   "home": "El Gouna FC",
-   "away": "Ghazl Al Mahalla",
-   "league": "Premier League",
-   "country": "",
-   "round": "",
-   "score": "0-1",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-28",
-   "time": "15:00",
    "home": "Al Mokawloon Al Arab",
    "away": "Abo Qir Semad",
    "league": "Premier League",
    "country": "",
    "round": "",
    "score": "1-0",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "15:00",
+   "home": "El Gouna FC",
+   "away": "Ghazl Al Mahalla",
+   "league": "Premier League",
+   "country": "",
+   "round": "",
+   "score": "0-1",
    "status": "finished"
   },
   {
