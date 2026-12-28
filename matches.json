@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:46:49Z",
+ "updated": "2026-12-28T17:42:07Z",
  "count": 346,
  "arab": 32,
  "matches": [
@@ -44,7 +44,18 @@
    "league": "Saudi First Division",
    "country": "",
    "round": "",
-   "score": "0-0",
+   "score": "2-1",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "15:00",
+   "home": "El Gouna FC",
+   "away": "Ghazl Al Mahalla",
+   "league": "Premier League",
+   "country": "",
+   "round": "",
+   "score": "0-1",
    "status": "finished"
   },
   {
@@ -55,19 +66,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-28",
-   "time": "15:00",
-   "home": "El Gouna FC",
-   "away": "Ghazl Al Mahalla",
-   "league": "Premier League",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-28",
