@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T20:38:52Z",
+ "updated": "2026-12-29T21:35:53Z",
  "count": 355,
  "arab": 34,
  "matches": [
@@ -138,23 +138,23 @@
   {
    "date": "2026-12-29",
    "time": "18:00",
-   "home": "Modern Sport FC",
-   "away": "Al Masry SC",
-   "league": "Premier League",
-   "country": "",
-   "round": "",
-   "score": "0-0",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-29",
-   "time": "18:00",
    "home": "ZED FC",
    "away": "Smouha SC",
    "league": "Premier League",
    "country": "",
    "round": "",
    "score": "1-0",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-29",
+   "time": "18:00",
+   "home": "Beitar Jerusalem",
+   "away": "Bnei Sakhnin",
+   "league": "Ligat ha'Al",
+   "country": "",
+   "round": "",
+   "score": "2-0",
    "status": "finished"
   },
   {
@@ -171,12 +171,12 @@
   {
    "date": "2026-12-29",
    "time": "18:00",
-   "home": "Beitar Jerusalem",
-   "away": "Bnei Sakhnin",
-   "league": "Ligat ha'Al",
+   "home": "Modern Sport FC",
+   "away": "Al Masry SC",
+   "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "2-0",
+   "score": "0-0",
    "status": "finished"
   },
   {
@@ -187,8 +187,8 @@
    "league": "Liga Portugal",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-2",
+   "status": "finished"
   },
   {
    "date": "2026-12-29",
@@ -198,8 +198,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-1",
+   "status": "finished"
   },
   {
    "date": "2026-12-29",
@@ -209,8 +209,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-5",
+   "status": "finished"
   },
   {
    "date": "2026-12-29",
