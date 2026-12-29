@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T22:30:20Z",
+ "updated": "2026-12-29T23:30:11Z",
  "count": 355,
  "arab": 34,
  "matches": [
@@ -589,17 +589,6 @@
   {
    "date": "2026-12-29",
    "time": "20:00",
-   "home": "Birmingham City",
-   "away": "Cardiff City",
-   "league": "Championship",
-   "country": "",
-   "round": "",
-   "score": "3-4",
-   "status": "finished"
-  },
-  {
-   "date": "2026-12-29",
-   "time": "20:00",
    "home": "Reading",
    "away": "Peterborough United",
    "league": "League One",
@@ -610,14 +599,25 @@
   },
   {
    "date": "2026-12-29",
+   "time": "20:00",
+   "home": "Birmingham City",
+   "away": "Cardiff City",
+   "league": "Championship",
+   "country": "",
+   "round": "",
+   "score": "3-4",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-29",
    "time": "20:15",
    "home": "Everton",
    "away": "Manchester City",
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-29",
@@ -627,8 +627,8 @@
    "league": "Championship",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-3",
+   "status": "finished"
   },
   {
    "date": "2026-12-29",
@@ -649,8 +649,8 @@
    "league": "Liga Portugal",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "3-1",
+   "status": "finished"
   },
   {
    "date": "2026-12-30",
