@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T18:44:30Z",
+ "updated": "2026-12-29T19:45:57Z",
  "count": 355,
  "arab": 34,
  "matches": [
@@ -110,8 +110,8 @@
    "league": "Ligat ha'Al",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-1",
+   "status": "finished"
   },
   {
    "date": "2026-12-29",
@@ -121,8 +121,8 @@
    "league": "Ligat ha'Al",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-1",
+   "status": "finished"
   },
   {
    "date": "2026-12-29",
@@ -132,8 +132,8 @@
    "league": "Ligat ha'Al",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-5",
+   "status": "finished"
   },
   {
    "date": "2026-12-29",
