@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T19:45:57Z",
+ "updated": "2026-12-29T20:38:52Z",
  "count": 355,
  "arab": 34,
  "matches": [
@@ -143,8 +143,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-29",
@@ -154,19 +154,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-29",
-   "time": "18:00",
-   "home": "Beitar Jerusalem",
-   "away": "Bnei Sakhnin",
-   "league": "Ligat ha'Al",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-29",
@@ -176,8 +165,19 @@
    "league": "Championship",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-1",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-29",
+   "time": "18:00",
+   "home": "Beitar Jerusalem",
+   "away": "Bnei Sakhnin",
+   "league": "Ligat ha'Al",
+   "country": "",
+   "round": "",
+   "score": "2-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-29",
