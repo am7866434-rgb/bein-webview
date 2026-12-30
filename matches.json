@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:38:27Z",
+ "updated": "2026-12-30T21:35:14Z",
  "count": 394,
  "arab": 36,
  "matches": [
@@ -143,19 +143,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "19:30",
-   "home": "Manchester United",
-   "away": "Sunderland",
-   "league": "Premier League",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-2",
+   "status": "finished"
   },
   {
    "date": "2026-12-30",
@@ -165,8 +154,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-2",
+   "status": "finished"
   },
   {
    "date": "2026-12-30",
@@ -176,8 +165,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-3",
+   "status": "finished"
   },
   {
    "date": "2026-12-30",
@@ -187,8 +176,19 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-2",
+   "status": "finished"
+  },
+  {
+   "date": "2026-12-30",
+   "time": "19:30",
+   "home": "Manchester United",
+   "away": "Sunderland",
+   "league": "Premier League",
+   "country": "",
+   "round": "",
+   "score": "2-0",
+   "status": "finished"
   },
   {
    "date": "2026-12-30",
