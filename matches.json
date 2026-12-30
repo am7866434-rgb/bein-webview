@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T18:43:08Z",
+ "updated": "2026-12-30T19:45:26Z",
  "count": 394,
  "arab": 36,
  "matches": [
@@ -110,8 +110,8 @@
    "league": "Ligat ha'Al",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-1",
+   "status": "finished"
   },
   {
    "date": "2026-12-30",
