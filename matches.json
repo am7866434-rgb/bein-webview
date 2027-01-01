@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T21:08:34Z",
+ "updated": "2027-01-01T22:03:42Z",
  "count": 437,
  "arab": 31,
  "matches": [
@@ -72,23 +72,23 @@
   {
    "date": "2027-01-01",
    "time": "15:00",
-   "home": "Wycombe Wanderers",
-   "away": "Leicester City",
-   "league": "League One",
-   "country": "",
-   "round": "",
-   "score": "0-2",
-   "status": "finished"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "15:00",
    "home": "York City",
    "away": "Salford City",
    "league": "League Two",
    "country": "",
    "round": "",
    "score": "1-2",
+   "status": "finished"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "15:00",
+   "home": "Wycombe Wanderers",
+   "away": "Leicester City",
+   "league": "League One",
+   "country": "",
+   "round": "",
+   "score": "0-2",
    "status": "finished"
   },
   {
@@ -407,8 +407,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "3-1",
+   "status": "finished"
   },
   {
    "date": "2027-01-01",
