@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T14:25:48Z",
+ "updated": "2027-01-01T15:20:59Z",
  "count": 437,
  "arab": 31,
  "matches": [
@@ -33,8 +33,8 @@
    "league": "Championship",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-0",
+   "status": "finished"
   },
   {
    "date": "2027-01-01",
@@ -44,8 +44,8 @@
    "league": "Saudi Pro League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-0",
+   "status": "finished"
   },
   {
    "date": "2027-01-01",
