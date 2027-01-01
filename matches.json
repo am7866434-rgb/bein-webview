@@ -1,6 +1,6 @@
 {
- "updated": "2027-01-01T03:50:54Z",
- "count": 441,
+ "updated": "2027-01-01T04:54:29Z",
+ "count": 437,
  "arab": 31,
  "matches": [
   {
@@ -83,17 +83,6 @@
   {
    "date": "2027-01-01",
    "time": "15:00",
-   "home": "Wycombe Wanderers",
-   "away": "Leicester City",
-   "league": "League One",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "15:00",
    "home": "AFC Wimbledon",
    "away": "Peterborough United",
    "league": "League One",
@@ -162,6 +151,17 @@
    "time": "15:00",
    "home": "Wigan Athletic",
    "away": "Bradford City",
+   "league": "League One",
+   "country": "",
+   "round": "",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "15:00",
+   "home": "Wycombe Wanderers",
+   "away": "Leicester City",
    "league": "League One",
    "country": "",
    "round": "",
@@ -875,9 +875,9 @@
   {
    "date": "2027-01-02",
    "time": "15:15",
-   "home": "Girona",
-   "away": "Sabadell",
-   "league": "LaLiga2",
+   "home": "Levante",
+   "away": "Valencia",
+   "league": "LaLiga",
    "country": "",
    "round": "",
    "score": "",
@@ -886,9 +886,9 @@
   {
    "date": "2027-01-02",
    "time": "15:15",
-   "home": "Levante",
-   "away": "Valencia",
-   "league": "LaLiga",
+   "home": "Girona",
+   "away": "Sabadell",
+   "league": "LaLiga2",
    "country": "",
    "round": "",
    "score": "",
@@ -2008,6 +2008,17 @@
   {
    "date": "2027-01-05",
    "time": "17:30",
+   "home": "Mamelodi Sundowns FC",
+   "away": "Orlando Pirates",
+   "league": "Premier Soccer League",
+   "country": "",
+   "round": "",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "17:30",
    "home": "Genoa",
    "away": "Monza",
    "league": "Serie A",
@@ -2022,17 +2033,6 @@
    "home": "Venezia",
    "away": "Roma",
    "league": "Serie A",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-05",
-   "time": "17:30",
-   "home": "Mamelodi Sundowns FC",
-   "away": "Orlando Pirates",
-   "league": "Premier Soccer League",
    "country": "",
    "round": "",
    "score": "",
@@ -2833,17 +2833,6 @@
   {
    "date": "2027-01-08",
    "time": "20:00",
-   "home": "Burton Albion",
-   "away": "Blackpool",
-   "league": "League One",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-08",
-   "time": "20:00",
    "home": "Elche",
    "away": "Getafe",
    "league": "LaLiga",
@@ -3383,8 +3372,19 @@
   {
    "date": "2027-01-09",
    "time": "15:00",
-   "home": "Bradford City",
-   "away": "Bromley",
+   "home": "Doncaster Rovers",
+   "away": "Wycombe Wanderers",
+   "league": "League One",
+   "country": "",
+   "round": "",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-01-09",
+   "time": "15:00",
+   "home": "Huddersfield Town",
+   "away": "Barnsley",
    "league": "League One",
    "country": "",
    "round": "",
@@ -3396,17 +3396,6 @@
    "time": "15:00",
    "home": "Luton Town",
    "away": "Sheffield Wednesday",
-   "league": "League One",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-09",
-   "time": "15:00",
-   "home": "Mansfield Town",
-   "away": "Plymouth Argyle",
    "league": "League One",
    "country": "",
    "round": "",
@@ -3438,41 +3427,8 @@
   {
    "date": "2027-01-09",
    "time": "15:00",
-   "home": "Doncaster Rovers",
-   "away": "Wycombe Wanderers",
-   "league": "League One",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-09",
-   "time": "15:00",
-   "home": "Huddersfield Town",
-   "away": "Barnsley",
-   "league": "League One",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-09",
-   "time": "15:00",
    "home": "Crawley Town",
    "away": "York City",
-   "league": "League Two",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-09",
-   "time": "15:00",
-   "home": "Salford City",
-   "away": "Crewe Alexandra",
    "league": "League Two",
    "country": "",
    "round": "",
@@ -4153,8 +4109,8 @@
   {
    "date": "2027-01-10",
    "time": "01:00",
-   "home": "Tigres",
-   "away": "Santos Laguna",
+   "home": "CF América",
+   "away": "Necaxa",
    "league": "Liga MX",
    "country": "",
    "round": "",
@@ -4164,8 +4120,8 @@
   {
    "date": "2027-01-10",
    "time": "01:00",
-   "home": "CF América",
-   "away": "Necaxa",
+   "home": "Tigres",
+   "away": "Santos Laguna",
    "league": "Liga MX",
    "country": "",
    "round": "",
