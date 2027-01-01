@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:08:36Z",
+ "updated": "2027-01-01T13:30:08Z",
  "count": 437,
  "arab": 31,
  "matches": [
@@ -63,6 +63,17 @@
    "time": "15:00",
    "home": "Swansea City",
    "away": "Charlton Athletic",
+   "league": "Championship",
+   "country": "",
+   "round": "",
+   "score": "",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "15:00",
+   "home": "Watford",
+   "away": "Queens Park Rangers",
    "league": "Championship",
    "country": "",
    "round": "",
@@ -361,17 +372,6 @@
    "home": "York City",
    "away": "Salford City",
    "league": "League Two",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "15:00",
-   "home": "Watford",
-   "away": "Queens Park Rangers",
-   "league": "Championship",
    "country": "",
    "round": "",
    "score": "",
