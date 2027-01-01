@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T17:13:05Z",
+ "updated": "2027-01-01T18:02:17Z",
  "count": 437,
  "arab": 31,
  "matches": [
@@ -61,6 +61,28 @@
   {
    "date": "2027-01-01",
    "time": "15:00",
+   "home": "Wigan Athletic",
+   "away": "Bradford City",
+   "league": "League One",
+   "country": "",
+   "round": "",
+   "score": "1-1",
+   "status": "finished"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "15:00",
+   "home": "Wycombe Wanderers",
+   "away": "Leicester City",
+   "league": "League One",
+   "country": "",
+   "round": "",
+   "score": "0-2",
+   "status": "finished"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "15:00",
    "home": "York City",
    "away": "Salford City",
    "league": "League Two",
@@ -105,17 +127,6 @@
   {
    "date": "2027-01-01",
    "time": "15:00",
-   "home": "Blackpool",
-   "away": "Doncaster Rovers",
-   "league": "League One",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "15:00",
    "home": "AFC Wimbledon",
    "away": "Peterborough United",
    "league": "League One",
@@ -133,6 +144,17 @@
    "country": "",
    "round": "",
    "score": "1-2",
+   "status": "finished"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "15:00",
+   "home": "Blackpool",
+   "away": "Doncaster Rovers",
+   "league": "League One",
+   "country": "",
+   "round": "",
+   "score": "2-2",
    "status": "finished"
   },
   {
@@ -166,28 +188,6 @@
    "country": "",
    "round": "",
    "score": "0-1",
-   "status": "finished"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "15:00",
-   "home": "Wigan Athletic",
-   "away": "Bradford City",
-   "league": "League One",
-   "country": "",
-   "round": "",
-   "score": "1-1",
-   "status": "finished"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "15:00",
-   "home": "Wycombe Wanderers",
-   "away": "Leicester City",
-   "league": "League One",
-   "country": "",
-   "round": "",
-   "score": "0-2",
    "status": "finished"
   },
   {
@@ -264,40 +264,18 @@
    "league": "Championship",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "15:00",
-   "home": "Middlesbrough",
-   "away": "Preston North End",
-   "league": "Championship",
-   "country": "",
-   "round": "",
-   "score": "7-1",
-   "status": "finished"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "15:00",
-   "home": "Southampton",
-   "away": "Cardiff City",
-   "league": "Championship",
-   "country": "",
-   "round": "",
    "score": "2-1",
    "status": "finished"
   },
   {
    "date": "2027-01-01",
    "time": "15:00",
-   "home": "Norwich City",
-   "away": "Lincoln City",
+   "home": "Bristol City",
+   "away": "West Ham United",
    "league": "Championship",
    "country": "",
    "round": "",
-   "score": "3-0",
+   "score": "1-2",
    "status": "finished"
   },
   {
@@ -314,12 +292,34 @@
   {
    "date": "2027-01-01",
    "time": "15:00",
-   "home": "Bristol City",
-   "away": "West Ham United",
+   "home": "Middlesbrough",
+   "away": "Preston North End",
    "league": "Championship",
    "country": "",
    "round": "",
-   "score": "1-2",
+   "score": "7-1",
+   "status": "finished"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "15:00",
+   "home": "Norwich City",
+   "away": "Lincoln City",
+   "league": "Championship",
+   "country": "",
+   "round": "",
+   "score": "3-0",
+   "status": "finished"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "15:00",
+   "home": "Southampton",
+   "away": "Cardiff City",
+   "league": "Championship",
+   "country": "",
+   "round": "",
+   "score": "2-1",
    "status": "finished"
   },
   {
