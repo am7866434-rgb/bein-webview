@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T17:28:04Z",
+ "updated": "2027-01-02T18:00:25Z",
  "count": 409,
  "arab": 28,
  "matches": [
@@ -462,8 +462,8 @@
    "league": "LaLiga",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-0",
+   "status": "finished"
   },
   {
    "date": "2027-01-02",
@@ -473,8 +473,8 @@
    "league": "LaLiga2",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "3-2",
+   "status": "finished"
   },
   {
    "date": "2027-01-02",
@@ -495,8 +495,8 @@
    "league": "Pro League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-2",
+   "status": "finished"
   },
   {
    "date": "2027-01-02",
