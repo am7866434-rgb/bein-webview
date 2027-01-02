@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T15:59:53Z",
+ "updated": "2027-01-02T16:38:52Z",
  "count": 409,
  "arab": 28,
  "matches": [
@@ -231,8 +231,8 @@
    "league": "Serie A",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-1",
+   "status": "finished"
   },
   {
    "date": "2027-01-02",
@@ -242,8 +242,8 @@
    "league": "Serie A",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "5-2",
+   "status": "finished"
   },
   {
    "date": "2027-01-02",
