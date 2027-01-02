@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T16:38:52Z",
+ "updated": "2027-01-02T17:28:04Z",
  "count": 409,
  "arab": 28,
  "matches": [
@@ -264,8 +264,8 @@
    "league": "League Two",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-1",
+   "status": "finished"
   },
   {
    "date": "2027-01-02",
@@ -275,19 +275,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-02",
-   "time": "15:00",
-   "home": "Heart of Midlothian",
-   "away": "Kilmarnock",
-   "league": "Premiership",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-1",
+   "status": "finished"
   },
   {
    "date": "2027-01-02",
@@ -297,19 +286,19 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-0",
+   "status": "finished"
   },
   {
    "date": "2027-01-02",
    "time": "15:00",
-   "home": "Nottingham Forest",
-   "away": "Fulham",
-   "league": "Premier League",
+   "home": "Heart of Midlothian",
+   "away": "Kilmarnock",
+   "league": "Premiership",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-2",
+   "status": "finished"
   },
   {
    "date": "2027-01-02",
@@ -319,8 +308,8 @@
    "league": "Premiership",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-2",
+   "status": "finished"
   },
   {
    "date": "2027-01-02",
@@ -330,19 +319,8 @@
    "league": "Premier League",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-02",
-   "time": "15:00",
-   "home": "Cambridge United",
-   "away": "Mansfield Town",
-   "league": "League One",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "2-1",
+   "status": "finished"
   },
   {
    "date": "2027-01-02",
@@ -352,8 +330,30 @@
    "league": "League One",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "3-1",
+   "status": "finished"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "15:00",
+   "home": "Nottingham Forest",
+   "away": "Fulham",
+   "league": "Premier League",
+   "country": "",
+   "round": "",
+   "score": "1-0",
+   "status": "finished"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "15:00",
+   "home": "Cambridge United",
+   "away": "Mansfield Town",
+   "league": "League One",
+   "country": "",
+   "round": "",
+   "score": "1-0",
+   "status": "finished"
   },
   {
    "date": "2027-01-02",
@@ -363,30 +363,8 @@
    "league": "League One",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-02",
-   "time": "15:00",
-   "home": "Brentford",
-   "away": "Crystal Palace",
-   "league": "Premier League",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
-  },
-  {
-   "date": "2027-01-02",
-   "time": "15:00",
-   "home": "Motherwell",
-   "away": "St. Johnstone",
-   "league": "Premiership",
-   "country": "",
-   "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "1-0",
+   "status": "finished"
   },
   {
    "date": "2027-01-02",
@@ -396,8 +374,30 @@
    "league": "League Two",
    "country": "",
    "round": "",
-   "score": "",
-   "status": "upcoming"
+   "score": "0-0",
+   "status": "finished"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "15:00",
+   "home": "Brentford",
+   "away": "Crystal Palace",
+   "league": "Premier League",
+   "country": "",
+   "round": "",
+   "score": "4-4",
+   "status": "finished"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "15:00",
+   "home": "Motherwell",
+   "away": "St. Johnstone",
+   "league": "Premiership",
+   "country": "",
+   "round": "",
+   "score": "3-0",
+   "status": "finished"
   },
   {
    "date": "2027-01-02",
